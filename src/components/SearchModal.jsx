@@ -6,18 +6,28 @@ export default function SearchModal({ open, onClose, navigate }) {
 
   const items = useMemo(() => {
     const all = [
-      ...PRODUCTS.map((p) => ({
-        type: 'Product',
-        title: `${p.name} — ${p.tagline}`,
-        sub: `${p.category} · Role: ${p.ownershipRole}`,
-        text: `${p.name} ${p.tagline} ${p.category} ${p.shortSummary} ${p.techStack.join(' ')}`,
-        action: () => navigate('product-detail', p.slug),
-      })),
+      ...PRODUCTS.map((p) => {
+        const suiteText = p.suiteDetails
+          ? [
+              ...p.suiteDetails.coreProducts.map((sp) => `${sp.name} ${sp.focus}`),
+              ...p.suiteDetails.extensionProducts.map((sp) => `${sp.name} ${sp.focus}`),
+              p.suiteDetails.sharedFoundation.name,
+              p.suiteDetails.sharedFoundation.focus,
+            ].join(' ')
+          : '';
+        return {
+          type: 'Product',
+          title: `${p.name} — ${p.tagline}`,
+          sub: `${p.category} · Role: ${p.ownershipRole}`,
+          text: `${p.name} ${p.tagline} ${p.category} ${p.shortSummary} ${p.techStack.join(' ')} ${suiteText}`,
+          action: () => navigate('product-detail', p.slug),
+        };
+      }),
       ...PROJECTS.map((pr) => ({
         type: 'Project',
         title: pr.title,
-        sub: `${pr.domain} · Role: ${pr.ownershipRole}`,
-        text: `${pr.title} ${pr.domain} ${pr.summary} ${pr.technologies.join(' ')}`,
+        sub: `${pr.domain}${pr.statusBadge ? ` · ${pr.statusBadge}` : ''} · Role: ${pr.ownershipRole}`,
+        text: `${pr.title} ${pr.domain} ${pr.clientContext || ''} ${pr.summary} ${pr.technologies.join(' ')}`,
         action: () => navigate('project-detail', pr.slug),
       })),
       ...CASE_STUDIES.map((cs) => ({
@@ -61,7 +71,7 @@ export default function SearchModal({ open, onClose, navigate }) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AgentHub, Full-Insights, Code Renew, MachineOPs, DataAlign..."
+            placeholder="Search SAPSUITE, AgentHub, Full-Insights, Code Renew, MachineOPs, DataAlign..."
           />
           <button type="button" className="btn btn--outline btn--sm" onClick={onClose}>
             Esc

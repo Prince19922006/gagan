@@ -12,9 +12,17 @@ export default function ProductsPage({ navigate }) {
     const q = query.trim().toLowerCase();
     return PRODUCTS.filter((p) => {
       const roleMatch = roleFilter === 'All' || p.ownershipRole === roleFilter;
+      const suiteText = p.suiteDetails
+        ? [
+            ...p.suiteDetails.coreProducts.map((sp) => `${sp.name} ${sp.focus}`),
+            ...p.suiteDetails.extensionProducts.map((sp) => `${sp.name} ${sp.focus}`),
+            p.suiteDetails.sharedFoundation.name,
+            p.suiteDetails.sharedFoundation.focus,
+          ].join(' ')
+        : '';
       const textMatch =
         !q ||
-        `${p.name} ${p.tagline} ${p.category} ${p.shortSummary} ${p.techStack.join(' ')}`
+        `${p.name} ${p.tagline} ${p.category} ${p.shortSummary} ${p.techStack.join(' ')} ${suiteText}`
           .toLowerCase()
           .includes(q);
       return roleMatch && textMatch;
@@ -30,7 +38,7 @@ export default function ProductsPage({ navigate }) {
           </span>
           <h1 style={{ marginTop: 10 }}>Enterprise AI &amp; Transformation Products</h1>
           <p className="lead lead--dark" style={{ marginTop: 14 }}>
-            Seven flagship products spanning Agentic AI, Enterprise Intelligence, Data Harmonization, Video AI, BFSI Automation, Code Modernization, and MLOps—with clear distinction between products Led, Managed, or Contributed to.
+            Eight flagship products spanning Agentic AI, Enterprise Intelligence, Data Harmonization, Video AI, BFSI Automation, Code Modernization, MLOps, and AI-Native SAP S/4HANA Transformation—with clear distinction between products Led, Managed, or Contributed to.
           </p>
         </div>
       </section>

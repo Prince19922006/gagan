@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { PROJECTS } from '../data/portfolioData';
 import RoleBadge from '../components/RoleBadge';
 
-const DOMAINS = ['All', 'BFSI', 'Healthcare', 'Enterprise AI', 'SAP Transformation', 'Automation'];
+const DOMAINS = ['All', 'SAP Transformation', 'Retail & Consumer', 'Enterprise AI', 'BFSI', 'Healthcare', 'Automation'];
 
 export default function ProjectsPage({ navigate }) {
   const [domain, setDomain] = useState('All');
@@ -14,7 +14,7 @@ export default function ProjectsPage({ navigate }) {
       const domMatch = domain === 'All' || pr.domain === domain;
       const textMatch =
         !q ||
-        `${pr.title} ${pr.domain} ${pr.summary} ${pr.technologies.join(' ')}`
+        `${pr.title} ${pr.domain} ${pr.clientContext || ''} ${pr.summary} ${pr.technologies.join(' ')}`
           .toLowerCase()
           .includes(q);
       return domMatch && textMatch;
@@ -30,7 +30,7 @@ export default function ProjectsPage({ navigate }) {
           </span>
           <h1 style={{ marginTop: 10 }}>Enterprise Transformation &amp; AI Delivery Programs</h1>
           <p className="lead lead--dark" style={{ marginTop: 14 }}>
-            Cross-industry initiatives spanning BFSI, Healthcare, Enterprise AI, SAP Transformation, and Intelligent Automation—structured around business challenges, solutions, responsibilities, and measurable outcomes.
+            Cross-industry initiatives spanning SAP Transformation, Retail &amp; Consumer, Enterprise AI, BFSI, Healthcare, and Intelligent Automation—structured around problem statements, scope, solution architecture, measurable business value, and risk governance.
           </p>
         </div>
       </section>
@@ -71,7 +71,10 @@ export default function ProjectsPage({ navigate }) {
                   <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
                     {pr.domain}
                   </span>
-                  <RoleBadge role={pr.ownershipRole} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    {pr.statusBadge && <span className="status-pill">{pr.statusBadge}</span>}
+                    <RoleBadge role={pr.ownershipRole} />
+                  </div>
                 </div>
                 <h2 style={{ fontSize: '1.3rem' }}>{pr.title}</h2>
                 <p className="body-sm">{pr.summary}</p>
