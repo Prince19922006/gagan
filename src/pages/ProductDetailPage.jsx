@@ -15,6 +15,7 @@ export default function ProductDetailPage({ slug, navigate }) {
 
   const suite = product.suiteDetails;
   const brief = product.productBrief;
+  const da = product.dataAlignBrief;
   const visibleCategories = suite
     ? activeCategory === 'ALL'
       ? suite.categories
@@ -747,10 +748,303 @@ export default function ProductDetailPage({ slug, navigate }) {
         </>
       )}
 
+      {/* Rich DATAALIGN Product Brief & PM Contribution */}
+      {da && (
+        <>
+          {/* Positioning, Workflow Chain & Strategic Pillars */}
+          <section className="section">
+            <div className="container">
+              <div className="suite-positioning dark-surface" style={{ marginBottom: 26 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  {da.positioning}
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{da.corePrinciple}</h2>
+                <p className="lead lead--dark" style={{ marginTop: 6, fontWeight: 600, color: '#93c5fd' }}>
+                  {da.corePromise}
+                </p>
+
+                <div style={{ marginTop: 22 }}>
+                  <div className="mono-label" style={{ color: '#94a3b8', fontSize: '0.7rem', marginBottom: 10 }}>
+                    End-to-End Governed Data Workflow
+                  </div>
+                  <div className="suite-hierarchy-chain">
+                    {da.workflowSteps.map((step, idx) => (
+                      <React.Fragment key={step}>
+                        <span className="arch-node">{step}</span>
+                        {idx < da.workflowSteps.length - 1 && (
+                          <span style={{ color: '#60a5fa', fontWeight: 700 }} aria-hidden="true">→</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* 6 Strategic Pillars */}
+              <div className="grid-3" style={{ marginBottom: 26 }}>
+                {da.strategicPillars.map((pillar, idx) => (
+                  <article key={pillar.title} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1} · Strategic Pillar
+                    </span>
+                    <h3>{pillar.title}</h3>
+                    <p className="body-sm">{pillar.detail}</p>
+                  </article>
+                ))}
+              </div>
+
+              {/* Problem Breakdown & Capabilities Table */}
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Problem Breakdown (6 Enterprise Gaps)
+                  </span>
+                  <h3>Why Traditional Migrations Fail</h3>
+                  <ul className="clean-list">
+                    {da.keyProblems.map((p) => (
+                      <li key={p.title}>
+                        <strong>{p.title}:</strong> {p.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Product Opportunity:</strong> {da.productOpportunity}
+                  </div>
+
+                  <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--slate-200)' }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 10 }}>
+                      6 Core Modules
+                    </div>
+                    <div className="chip-row">
+                      {da.coreModules.map((mod) => (
+                        <span key={mod} className="tech-chip">{mod}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    11 Product Capabilities
+                  </span>
+                  <h3>Capabilities &amp; Features</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Capability</th>
+                          <th>Key Features</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {da.capabilitiesTable.map((row) => (
+                          <tr key={row.capability}>
+                            <td><strong>{row.capability}</strong></td>
+                            <td>{row.features}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* 7-Layer Architecture Details & Roadmap Scope */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Solution Architecture · 7 Layered Components
+                  </span>
+                  <h2>Platform Architecture Breakdown</h2>
+                  <p className="lead">{da.architecturePrinciple}</p>
+                </div>
+              </div>
+
+              <div className="grid-3">
+                {da.architectureDetails.map((layer) => (
+                  <article key={layer.num} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      Layer {layer.num}
+                    </span>
+                    <h3>{layer.name}</h3>
+                    <ul className="clean-list">
+                      {layer.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+
+              {/* Roadmap & Scope Stats */}
+              <div className="card" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  Product Roadmap &amp; Scope · MoSCoW Prioritization
+                </span>
+                <h3>11 Epics &amp; 77 Prioritized Features</h3>
+                <p className="body-sm">{da.roadmapNote}</p>
+                <div className="suite-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', marginTop: 6 }}>
+                  {da.roadmapStats.map((st) => (
+                    <div key={st.label} className="suite-stat-card">
+                      <div className="suite-stat-value">{st.value}</div>
+                      <div className="mono-label" style={{ color: 'var(--slate-600)', fontSize: '0.7rem' }}>
+                        {st.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Business Value, Demonstrated Outcomes & Product Manager Contribution */}
+          <section className="section">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Evidence &amp; Impact
+                  </span>
+                  <h2>Business Value &amp; Demonstrated Outcomes</h2>
+                </div>
+              </div>
+
+              <div className="grid-3" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Verified Proof Points
+                  </span>
+                  <h3>Demonstrated Product Outcomes</h3>
+                  <ul className="clean-list">
+                    {da.demonstratedOutcomes.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Efficiency Benchmarks
+                  </span>
+                  <h3>Claimed Business Benefits</h3>
+                  <ul className="clean-list">
+                    {da.claimedBenefits.map((item, idx) => (
+                      <li key={idx}><strong>{item}</strong></li>
+                    ))}
+                  </ul>
+                  <div className="placeholder-inline" style={{ marginTop: 8, fontSize: '0.82rem' }}>
+                    {da.claimedBenefitsNote}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Enterprise Value
+                  </span>
+                  <h3>Business Impact</h3>
+                  <ul className="clean-list">
+                    {da.businessImpacts.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Product Manager Contribution (A–F), Impact Table & Success Metrics */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Product Manager Contribution · {da.pmRoleHeadline}
+                  </span>
+                  <h2>My Leadership &amp; Product Management Contribution</h2>
+                  <p className="lead">{da.pmRoleIntro}</p>
+                </div>
+                <RoleBadge role={product.ownershipRole} />
+              </div>
+
+              <div className="grid-3">
+                {da.pmContributions.map((c) => (
+                  <article key={c.code} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      {c.code} · Ownership Pillar
+                    </span>
+                    <h3>{c.title}</h3>
+                    <ul className="clean-list">
+                      {c.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 26, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    PM Impact Matrix (8 Areas)
+                  </span>
+                  <h3>Product Management Impact</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Area</th>
+                          <th>Contribution / Impact</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {da.pmImpactTable.map((row) => (
+                          <tr key={row.area}>
+                            <td><strong>{row.area}</strong></td>
+                            <td>{row.impact}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Measurement Framework (6 Pillars)
+                  </span>
+                  <h3>Product Success Metrics</h3>
+                  <ul className="clean-list">
+                    {da.successMetrics.map((m) => (
+                      <li key={m.category}>
+                        <strong>{m.category}:</strong> {m.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+
+              <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Overall Product Management Contribution
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{da.overallSummaryHeadline}</h2>
+                <p className="lead lead--dark" style={{ marginTop: 10 }}>
+                  {da.overallSummaryBody}
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* My Contributions & Business Impact (Editable, Zero Fabrication) */}
       <section className={`section${suite ? ' section--subtle' : ''}`}>
         <div className="container">
-          {!brief && (
+          {!brief && !da && (
             <div className="grid-2" style={{ alignItems: 'start' }}>
               <article className="card">
                 <div className="card-top-row">
@@ -796,9 +1090,9 @@ export default function ProductDetailPage({ slug, navigate }) {
           {/* Product Switcher */}
           <div
             style={{
-              marginTop: brief ? 0 : 42,
-              paddingTop: brief ? 0 : 24,
-              borderTop: brief ? 'none' : '1px solid var(--slate-200)',
+              marginTop: brief || da ? 0 : 42,
+              paddingTop: brief || da ? 0 : 24,
+              borderTop: brief || da ? 'none' : '1px solid var(--slate-200)',
               display: 'flex',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
