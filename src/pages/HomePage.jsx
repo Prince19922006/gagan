@@ -107,7 +107,7 @@ export default function HomePage({ navigate }) {
         </div>
       </section>
 
-      {/* Featured Product Portfolio (All 5 Flagship Products) */}
+      {/* Featured Product Portfolio (All 7 Flagship Products) */}
       <section className="section section--subtle">
         <div className="container">
           <div className="section-head">

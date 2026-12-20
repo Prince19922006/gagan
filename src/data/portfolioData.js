@@ -33,8 +33,8 @@ export const PROFILE = {
     },
     {
       label: 'Enterprise AI Platforms',
-      value: '5 Core Products',
-      detail: 'AgentHub, FullInsight, DataIntelligence, VisionInc & OrchestrationAI',
+      value: '7 Core Products',
+      detail: 'AgentHub, Full-Insights, DataIntelligence, VisionInc, OrchestrationAI, Code Renew & MachineOPs',
     },
     {
       label: 'Transformation Domains',
@@ -196,8 +196,8 @@ export const PRODUCTS = [
     ],
   },
   {
-    slug: 'fullinsight',
-    name: 'FullInsight',
+    slug: 'full-insights',
+    name: 'Full-Insights',
     tagline: 'Enterprise Intelligence',
     category: 'Enterprise AI & Decision Intelligence',
     ownershipRole: 'Led',
@@ -223,7 +223,7 @@ export const PRODUCTS = [
     ],
     techStack: ['GraphRAG', 'Knowledge Graphs', 'Semantic KPI Layer', 'NL-to-SQL', 'Enterprise BI Connectors', 'React / Cloud APIs'],
     contributions: [
-      '[Editable: Describe your leadership in shaping FullInsight’s product positioning and user personas]',
+      '[Editable: Describe your leadership in shaping Full-Insights’ product positioning and user personas]',
       '[Editable: Add key roadmap modules, discovery interviews, or commercialization milestones]',
       '[Editable: Note cross-functional execution across data, AI engineering, and UX teams]',
     ],
@@ -343,6 +343,82 @@ export const PRODUCTS = [
       { metric: '[Editable: e.g., X% Faster Case Turnaround (TAT)]', label: 'Cycle Time' },
       { metric: '[Editable: e.g., X% Straight-Through Processing]', label: 'Automation Rate' },
       { metric: '[Editable: e.g., X% Manual Effort Reduction]', label: 'Cost Efficiency' },
+    ],
+  },
+  {
+    slug: 'code-renew',
+    name: 'Code Renew',
+    tagline: 'Code Modernization Platform',
+    category: 'AI Code Modernization & Legacy Transformation',
+    ownershipRole: 'Led',
+    roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
+    shortSummary:
+      'AI-powered code modernization platform that analyzes legacy codebases, extracts business logic and dependencies, and accelerates migration to modern cloud-native architectures with automated testing and governance.',
+    vision:
+      'Accelerate enterprise application modernization by turning opaque, high-risk legacy codebases into clean, documented, cloud-ready software through AI-assisted analysis, refactoring, and verification.',
+    problemStatement:
+      'Enterprises carry decades of critical business logic locked inside aging monoliths and legacy languages with scarce institutional knowledge, making manual rewrites slow, costly, and error-prone.',
+    features: [
+      'Automated codebase discovery, dependency graphing, and business-rule extraction across legacy repositories',
+      'AI-assisted code translation, modularization, and architectural refactoring to modern frameworks and cloud-native patterns',
+      'Automated functional equivalence testing, unit test generation, and regression verification pipelines',
+      'Modernization readiness scoring, technical debt heatmaps, and phased migration wave planning',
+      'Human-in-the-loop architect review gates, security scanning, and full code-lineage traceability',
+    ],
+    architectureLayers: [
+      { layer: 'Modernization Studio', nodes: ['Codebase Explorer', 'Wave Planner', 'Review Workbench'] },
+      { layer: 'AI Refactoring Engine', nodes: ['AST & Code Graph', 'Business Logic Extractor', 'Code Synthesizer'] },
+      { layer: 'Quality & Verification', nodes: ['Test Generator', 'Equivalence Validator', 'Security & Policy Checks'] },
+      { layer: 'Enterprise Dev Ecosystem', nodes: ['Legacy Repos / Mainframe', 'Git & CI/CD Pipelines', 'Target Cloud Stack'] },
+    ],
+    techStack: ['LLMs for Code', 'AST & Static Analysis', 'Code Knowledge Graphs', 'Automated Test Generation', 'CI/CD Integration', 'Cloud-Native Architectures'],
+    contributions: [
+      '[Editable: Define your exact product strategy, vision, and roadmap ownership for Code Renew]',
+      '[Editable: Detail discovery workshops, architecture trade-offs, or modernization accelerators you drove]',
+      '[Editable: Highlight enterprise pilot rollouts, GTM positioning, or engineering team alignment]',
+    ],
+    businessImpact: [
+      { metric: '[Editable: e.g., X% Faster Legacy-to-Cloud Migration]', label: 'Modernization Velocity' },
+      { metric: '[Editable: e.g., X Million Lines of Code Analyzed]', label: 'Platform Scale' },
+      { metric: '[Editable: e.g., X% Reduction in Manual Refactoring Effort]', label: 'Engineering Efficiency' },
+    ],
+  },
+  {
+    slug: 'machineops',
+    name: 'MachineOPs',
+    tagline: 'MLOps Platform',
+    category: 'MLOps & Production AI Lifecycle',
+    ownershipRole: 'Led',
+    roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
+    shortSummary:
+      'End-to-end enterprise MLOps platform standardizing model development, automated CI/CD/CT pipelines, feature and model registries, real-time drift monitoring, and compliant production serving at scale.',
+    vision:
+      'Bridge the gap between data science experimentation and resilient production AI by providing a unified, governed operating backbone for the full machine learning lifecycle.',
+    problemStatement:
+      'Enterprise ML models frequently stall in notebooks or silently degrade in production due to ad-hoc deployment scripts, inconsistent feature pipelines, lack of reproducibility, and fragmented monitoring.',
+    features: [
+      'Unified experiment tracking, reproducible training pipelines, and versioned model & feature registries',
+      'Automated CI/CD/CT workflows with champion-challenger promotion, canary rollouts, and instant rollback',
+      'Continuous production observability tracking data drift, concept drift, latency, and inference cost',
+      'Enterprise model governance with lineage tracking, bias/fairness checks, and approval workflows',
+      'Scalable multi-cloud and hybrid inference serving supporting batch, streaming, and real-time endpoints',
+    ],
+    architectureLayers: [
+      { layer: 'MLOps Control Plane', nodes: ['Model Registry', 'Experiment Studio', 'Governance Console'] },
+      { layer: 'Training & Pipelines', nodes: ['Feature Store', 'CI/CD/CT Orchestrator', 'Automated Retraining'] },
+      { layer: 'Serving & Runtime', nodes: ['Real-Time Endpoints', 'Batch Inference', 'Canary & A/B Router'] },
+      { layer: 'Observability & Infra', nodes: ['Drift & Quality Telemetry', 'GPU / Cloud Compute', 'Audit & RBAC'] },
+    ],
+    techStack: ['MLOps Pipelines', 'Model & Feature Registry', 'Kubernetes / Cloud Compute', 'CI/CD/CT Automation', 'Drift & Telemetry Monitoring', 'Model Governance'],
+    contributions: [
+      '[Editable: Define your product vision, platform strategy, and lifecycle ownership for MachineOPs]',
+      '[Editable: Specify key platform capabilities, governance standards, or roadmap milestones you led]',
+      '[Editable: Note cross-functional collaboration with ML engineering, DevOps, and enterprise clients]',
+    ],
+    businessImpact: [
+      { metric: '[Editable: e.g., X% Faster Model-to-Production Cycle]', label: 'Deployment Speed' },
+      { metric: '[Editable: e.g., X Models Managed in Production]', label: 'Operational Scale' },
+      { metric: '[Editable: e.g., X% Improvement in Model Reliability / SLA]', label: 'Production Stability' },
     ],
   },
 ];

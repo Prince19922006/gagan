@@ -30,7 +30,7 @@ export default function ProductsPage({ navigate }) {
           </span>
           <h1 style={{ marginTop: 10 }}>Enterprise AI &amp; Transformation Products</h1>
           <p className="lead lead--dark" style={{ marginTop: 14 }}>
-            Five flagship products spanning Agentic AI, Enterprise Intelligence, Data Harmonization, Video AI, and BFSI Automation—with clear distinction between products Led, Managed, or Contributed to.
+            Seven flagship products spanning Agentic AI, Enterprise Intelligence, Data Harmonization, Video AI, BFSI Automation, Code Modernization, and MLOps—with clear distinction between products Led, Managed, or Contributed to.
           </p>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function ProductsPage({ navigate }) {
                   className={`filter-pill${roleFilter === r ? ' active' : ''}`}
                   onClick={() => setRoleFilter(r)}
                 >
-                  {r === 'All' ? 'All Products (5)' : `Role: ${r}`}
+                  {r === 'All' ? `All Products (${PRODUCTS.length})` : `Role: ${r}`}
                 </button>
               ))}
             </div>
