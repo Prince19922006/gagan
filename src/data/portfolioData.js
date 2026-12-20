@@ -34,7 +34,7 @@ export const PROFILE = {
     {
       label: 'Enterprise AI Platforms',
       value: '7 Core Products',
-      detail: 'AgentHub, Full-Insights, DataIntelligence, VisionInc, OrchestrationAI, Code Renew & MachineOPs',
+      detail: 'AgentHub, Full-Insights, DataAlign, VisionInc, OrchestrationAI, Code Renew & MachineOPs',
     },
     {
       label: 'Transformation Domains',
@@ -234,11 +234,11 @@ export const PRODUCTS = [
     ],
   },
   {
-    slug: 'dataintelligence',
-    name: 'DataIntelligence',
+    slug: 'dataalign',
+    name: 'DataAlign',
     tagline: 'Data Migration & Harmonization',
     category: 'Enterprise Data & SAP Transformation',
-    ownershipRole: 'Managed',
+    ownershipRole: 'Led',
     roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
     shortSummary:
       'AI-accelerated enterprise data migration, cleansing, schema mapping, and harmonization platform designed for complex ERP modernization and SAP transformation programs.',
@@ -261,7 +261,7 @@ export const PRODUCTS = [
     ],
     techStack: ['AI Schema Mapping', 'ETL / ELT Pipelines', 'Data Quality Engines', 'SAP Data Objects', 'Cloud Data Platforms', 'Reconciliation APIs'],
     contributions: [
-      '[Editable: Detail your ownership of DataIntelligence product requirements, workflow design, or migration playbooks]',
+      '[Editable: Detail your ownership of DataAlign product requirements, workflow design, or migration playbooks]',
       '[Editable: Describe how you partnered with SAP / data architecture teams and enterprise clients]',
       '[Editable: Highlight key release milestones or reusable accelerators delivered]',
     ],
@@ -276,7 +276,7 @@ export const PRODUCTS = [
     name: 'VisionInc',
     tagline: 'AI Video Intelligence',
     category: 'Computer Vision & Multimodal AI',
-    ownershipRole: 'Contributed',
+    ownershipRole: 'Led',
     roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
     shortSummary:
       'Multimodal AI video analytics product turning real-time and archived visual feeds into structured operational events, safety alerts, and searchable video intelligence.',
@@ -313,7 +313,7 @@ export const PRODUCTS = [
     name: 'OrchestrationAI',
     tagline: 'Banking & Financial Services Automation',
     category: 'BFSI AI & Intelligent Automation',
-    ownershipRole: 'Managed',
+    ownershipRole: 'Led',
     roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
     shortSummary:
       'Domain-specialized BFSI automation product streamlining document-intensive banking operations, compliance verification, and straight-through workflow orchestration.',
@@ -508,7 +508,7 @@ export const PROJECTS = [
       'Multiple legacy business systems with conflicting master-data standards threatened ERP cutover quality, financial reconciliation integrity, and go-live timelines.',
     solution:
       'Combined structured program governance with AI-assisted schema mapping, automated cleansing rules, mock-load reconciliation cycles, and executive readiness dashboards.',
-    technologies: ['SAP Ecosystem', 'DataIntelligence Accelerators', 'Data Harmonization', 'ETL Pipelines', 'Reconciliation Governance'],
+    technologies: ['SAP Ecosystem', 'DataAlign Accelerators', 'Data Harmonization', 'ETL Pipelines', 'Reconciliation Governance'],
     responsibilities: [
       '[Editable: Program planning, milestone tracking, dependency management, and risk mitigation]',
       '[Editable: Alignment across functional SAP leads, data engineering, and business data owners]',
@@ -575,7 +575,7 @@ export const CASE_STUDIES = [
     slug: 'ai-accelerated-sap-data-harmonization',
     title: 'De-Risking Enterprise SAP Migration Through AI-Assisted Data Harmonization',
     tag: 'SAP Transformation · Data Product',
-    relatedProduct: 'DataIntelligence',
+    relatedProduct: 'DataAlign',
     ownershipRole: 'Managed',
     readingTime: '4 min read',
     problem:
@@ -583,7 +583,7 @@ export const CASE_STUDIES = [
     strategy:
       'Treated migration data quality as a continuous productized pipeline rather than a late-stage cutover scramble—embedding automated profiling, semantic mapping, and business-owner exception loops from Sprint 1.',
     solution:
-      'Deployed DataIntelligence harmonization workflows pairing AI-assisted schema mapping with deterministic validation rules, automated deduplication, and real-time mock-load reconciliation scorecards.',
+      'Deployed DataAlign harmonization workflows pairing AI-assisted schema mapping with deterministic validation rules, automated deduplication, and real-time mock-load reconciliation scorecards.',
     tradeoffs: [
       'Combined AI mapping suggestions with mandatory human domain sign-off rather than blind auto-load, preserving 100% financial auditability.',
       'Standardized core global data objects first while deferring low-volume edge attributes to post-core waves to protect critical-path cutover dates.',

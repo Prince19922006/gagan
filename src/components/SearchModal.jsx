@@ -61,7 +61,7 @@ export default function SearchModal({ open, onClose, navigate }) {
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search AgentHub, Full-Insights, Code Renew, MachineOPs, DataIntelligence..."
+            placeholder="Search AgentHub, Full-Insights, Code Renew, MachineOPs, DataAlign..."
           />
           <button type="button" className="btn btn--outline btn--sm" onClick={onClose}>
             Esc
