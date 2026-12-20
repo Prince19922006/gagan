@@ -198,40 +198,302 @@ export const PRODUCTS = [
   {
     slug: 'full-insights',
     name: 'Full-Insights',
-    tagline: 'Enterprise Intelligence',
+    tagline: 'AI-Powered Enterprise Data Analytics & Decision Intelligence',
     category: 'Enterprise AI & Decision Intelligence',
     ownershipRole: 'Led',
-    roleEditableHint: 'Editable: Set to Led, Managed, or Contributed',
+    roleEditableHint: 'Verified Product Brief & Leadership Ownership',
     shortSummary:
-      'Unified enterprise intelligence product synthesizing structured KPIs, unstructured documents, and knowledge-graph relationships into executive-ready insights and proactive recommendations.',
+      'Enterprise AI-powered data analytics and decision-intelligence platform that transforms business questions into trusted, evidence-backed insights, recommendations, and measurable actions—reducing dependency on SQL, manual reporting, and technical teams.',
     vision:
-      'Transform siloed enterprise reporting into conversational, context-aware decision intelligence that explains the "why" behind business performance in real time.',
+      'To become the trusted enterprise intelligence layer connecting business data, analytical reasoning, and organisational action—making reliable, explainable, and actionable intelligence accessible to every business decision-maker.',
     problemStatement:
-      'Business leaders rely on static BI dashboards and manual analyst cycles that fail to connect operational metrics with unstructured context buried across emails, contracts, tickets, and ERP logs.',
+      'Enterprises struggle to convert fragmented business data across ERP, CRM, databases, and spreadsheets into timely, reliable decisions due to analyst bottlenecks, inconsistent metric definitions, technical barriers, unverifiable AI answers, reactive dashboards, and strict governance requirements.',
     features: [
-      'Natural-language executive Q&A grounded in verified semantic layers and KPI definitions',
-      'GraphRAG-powered root-cause analysis linking operational anomalies to upstream drivers',
-      'Automated executive briefs, exception alerts, and drill-down citations to source records',
-      'Role-scoped intelligence views for C-suite, operations, finance, and business-unit leaders',
-      'Explainability trails showing SQL/query lineage and document citations for every insight',
+      'Conversational analytics with multi-step agentic reasoning, contextual follow-ups, charts, tables, and narratives',
+      'Cross-source live data connectivity across databases, warehouses, ERP, CRM, SaaS, Excel, CSV, Google Sheets, and documents without mandatory migration',
+      'Automated schema profiling, governed semantic business metrics, data lineage, and calculation traceability',
+      'Sandboxed Python and SQL execution with evidence-backed validation, statistical analysis, ML, and forecasting',
+      'Built-in domain intelligence for CFO, CRO, CMO, CA, and Supply Chain personas—including ledger-reconciled financials, GST, and INR support',
+      'Proactive anomaly detection, root-cause investigation, action tracking, approval-based writeback, and enterprise SOC 2 / ISO 27001 governance',
     ],
     architectureLayers: [
-      { layer: 'Decision Interface', nodes: ['Executive Canvas', 'Conversational Q&A', 'Alert Digests'] },
-      { layer: 'Intelligence Engine', nodes: ['Semantic Layer', 'Root-Cause Reasoning', 'NL-to-Query'] },
-      { layer: 'Unified Context Graph', nodes: ['Knowledge Graph', 'Document Index', 'Metric Catalog'] },
-      { layer: 'Enterprise Sources', nodes: ['Data Warehouses', 'ERP / Finance', 'Unstructured Docs'] },
+      {
+        layer: 'Experience & Delivery',
+        nodes: ['Conversational Analytics UI', 'Slack / Teams / WhatsApp', 'MCP Server / REST APIs / SDK', 'PPT / Excel / PDF Exports'],
+      },
+      {
+        layer: 'Intelligence & Reasoning',
+        nodes: ['Multi-Step Agentic Reasoning', 'Domain Packs (CFO / CRO / CMO / CA / SC)', 'Anomaly & Root-Cause Engine', 'Action & Approval Triggers'],
+      },
+      {
+        layer: 'Execution & Semantics',
+        nodes: ['Sandboxed Python & SQL', 'Verified-Answer Validation', 'Governed Semantic Layer', 'Schema Profiling & Lineage'],
+      },
+      {
+        layer: 'Connectivity, Security & Infra',
+        nodes: ['ERP / CRM / Warehouse / Excel Live Query', 'Multi-LLM & BYOK / Self-Hosted', 'RBAC / SSO / SCIM / PII Masking', 'SOC 2 & ISO 27001 Controls'],
+      },
     ],
-    techStack: ['GraphRAG', 'Knowledge Graphs', 'Semantic KPI Layer', 'NL-to-SQL', 'Enterprise BI Connectors', 'React / Cloud APIs'],
+    techStack: [
+      'Conversational AI & Agents',
+      'Sandboxed Python & SQL',
+      'Governed Semantic Layer',
+      'Multi-LLM & BYOK',
+      'MCP Server & REST APIs / SDK',
+      'Forecasting & Anomaly ML',
+      'RBAC / SSO / SCIM / PII Masking',
+      'Slack / Teams / WhatsApp',
+    ],
     contributions: [
-      '[Editable: Describe your leadership in shaping Full-Insights’ product positioning and user personas]',
-      '[Editable: Add key roadmap modules, discovery interviews, or commercialization milestones]',
-      '[Editable: Note cross-functional execution across data, AI engineering, and UX teams]',
+      'Product Strategy & Roadmap: Defined vision, positioning, strategic priorities, epics, features, and prioritised enterprise releases.',
+      'Product Discovery & Customer Understanding: Led discovery across enterprise personas and workflows, converting customer pain points into PRDs and user journeys.',
+      'Product Development & Execution: Partnered with engineering, AI/ML, design, and business teams across connectivity, conversational analytics, reasoning, domain intelligence, and governance.',
+      'Go-to-Market & Customer Adoption: Shaped positioning, ROI narratives, and GTM execution targeting 5–10 enterprise customers within the first six months of launch.',
+      'Outcome & Value Realisation: Connected product telemetry and customer feedback directly to decision speed, operational efficiency, and measurable business outcomes.',
     ],
     businessImpact: [
-      { metric: '[Editable: e.g., X% Reduction in Reporting Turnaround]', label: 'Decision Velocity' },
-      { metric: '[Editable: e.g., X Active Executive / Analyst Users]', label: 'Product Adoption' },
-      { metric: '[Editable: e.g., $X Influenced Pipeline / Savings]', label: 'Commercial Value' },
+      { metric: '2X Increase', label: 'Decisions per Leadership Meeting (Reported)' },
+      { metric: '30% Faster', label: 'SKU Stockout Risk Flagging (Reported)' },
+      { metric: '24 Hours → 1 Minute', label: 'Leadership Query Response Time (Reported)' },
     ],
+    productBrief: {
+      overviewLead:
+        'Full-Insights is an enterprise AI-powered data analytics and decision-intelligence platform that transforms business questions into trusted, evidence-backed insights, recommendations and measurable actions.',
+      overviewSub:
+        'It enables business users to analyse data across multiple systems using natural language, reducing dependency on SQL, manual reporting and technical teams.',
+      problemDrivers: [
+        { title: 'Fragmented data', detail: 'Information scattered across ERP, CRM, databases and spreadsheets.' },
+        { title: 'Slow decision-making', detail: 'Dependency on analysts and BI teams for insights.' },
+        { title: 'Inconsistent metrics', detail: 'Conflicting business definitions and calculations.' },
+        { title: 'Limited accessibility', detail: 'Technical expertise required to analyse data.' },
+        { title: 'Lack of trust', detail: 'AI-generated answers without verifiable calculations.' },
+        { title: 'Reactive reporting', detail: 'Dashboards explain performance but rarely identify root causes or recommend actions.' },
+        { title: 'Governance concerns', detail: 'Security, privacy, access control and auditability requirements.' },
+      ],
+      targetUsers: [
+        { persona: 'CFO / Finance Leaders', useCases: 'Financial performance, cash flow, profitability and receivables' },
+        { persona: 'CRO / Sales Leaders', useCases: 'Revenue, sales pipeline and forecasting' },
+        { persona: 'CMO / Marketing Leaders', useCases: 'Campaign performance and marketing ROI' },
+        { persona: 'Supply Chain Leaders', useCases: 'Inventory, procurement and logistics' },
+        { persona: 'Chartered Accountants', useCases: 'Ledger reconciliation, GST and financial reporting' },
+        { persona: 'Business Analysts', useCases: 'Data exploration, forecasting and reporting' },
+        { persona: 'CXOs / Business Owners', useCases: 'Enterprise performance and strategic decisions' },
+      ],
+      coreCapabilities: [
+        {
+          num: '01',
+          title: 'Conversational Analytics',
+          items: [
+            'Natural-language business queries and contextual follow-ups.',
+            'Multi-step agentic reasoning and clarification.',
+            'Answers through charts, tables and narratives.',
+          ],
+        },
+        {
+          num: '02',
+          title: 'Data Connectivity',
+          items: [
+            'Database, warehouse, ERP, CRM and SaaS integrations.',
+            'Excel, CSV, Google Sheets and document analysis.',
+            'Cross-source analysis without mandatory data migration.',
+            'Live querying and data-freshness indicators.',
+          ],
+        },
+        {
+          num: '03',
+          title: 'Data Understanding and Governance',
+          items: [
+            'Automated schema profiling and relationship discovery.',
+            'Governed business metrics and semantic definitions.',
+            'Data lineage, calculation traceability and reusable metric catalogue.',
+          ],
+        },
+        {
+          num: '04',
+          title: 'Analytical Execution and Evidence',
+          items: [
+            'Sandboxed Python and SQL execution.',
+            'Evidence-backed calculations and answer validation.',
+            'Accuracy evaluation and verified-answer management.',
+            'Statistical analysis, ML and forecasting.',
+          ],
+        },
+        {
+          num: '05',
+          title: 'Domain Intelligence',
+          items: [
+            'CFO, CRO, CMO, CA and Supply Chain expertise.',
+            'Ledger-reconciled financial calculations.',
+            'Indian statutory support, including GST and INR.',
+            'Persona-based reports and workflow-specific decision packs.',
+          ],
+        },
+        {
+          num: '06',
+          title: 'Reporting and Visualisation',
+          items: [
+            'AI-generated dashboards and charts.',
+            'Scheduled reports and automatic refresh.',
+            'PowerPoint, Excel and PDF exports.',
+            'Collaboration and embedded analytics.',
+          ],
+        },
+        {
+          num: '07',
+          title: 'Decision Intelligence and Action',
+          items: [
+            'Proactive anomaly detection and KPI alerts.',
+            'Root-cause investigation.',
+            'Recommendations with transparent assumptions.',
+            'Action assignment and outcome tracking.',
+            'Approval-based workflow triggers and system writeback.',
+          ],
+        },
+        {
+          num: '08',
+          title: 'Delivery and Interoperability',
+          items: [
+            'Slack, Teams and WhatsApp integration.',
+            'MCP server, REST APIs and SDK.',
+            'Mobile access for executives.',
+          ],
+        },
+        {
+          num: '09',
+          title: 'Security and Governance',
+          items: [
+            'Tenant isolation and role-based access control.',
+            'SSO, SCIM and granular data permissions.',
+            'Audit trails, PII masking and encrypted credentials.',
+            'Prompt-injection protection and privacy controls.',
+            'SOC 2 and ISO 27001 compliance capabilities.',
+          ],
+        },
+        {
+          num: '10',
+          title: 'Platform and Deployment',
+          items: [
+            'Multi-LLM support and Bring Your Own Key (BYOK).',
+            'Self-hosted model endpoints.',
+            'Cloud, on-premise and customer-managed deployments.',
+            'Performance, cost and usage governance.',
+            'Production observability and release quality controls.',
+          ],
+        },
+      ],
+      leadershipContributions: [
+        {
+          pillar: 'Product Strategy & Roadmap',
+          points: [
+            'Defined product vision, positioning, strategic priorities and roadmap.',
+            'Translated business objectives and customer requirements into product epics, features and prioritised releases.',
+            'Aligned product capabilities with enterprise analytics, AI adoption, security and business outcomes.',
+          ],
+        },
+        {
+          pillar: 'Product Discovery & Customer Understanding',
+          points: [
+            'Conducted product discovery to understand enterprise pain points, user personas and decision-making workflows.',
+            'Engaged stakeholders and prospective customers to identify high-value use cases.',
+            'Translated customer problems into product requirements, user journeys and functional specifications.',
+            'Prioritised features based on customer value, feasibility and business impact.',
+          ],
+        },
+        {
+          pillar: 'Product Development & Execution',
+          points: [
+            'Collaborated with engineering, AI/ML, design and business teams to translate requirements into deliverable product increments.',
+            'Drove backlog prioritisation, sprint planning, release coordination and stakeholder alignment.',
+            'Worked across data connectivity, conversational analytics, analytical reasoning, domain intelligence and enterprise governance.',
+          ],
+        },
+        {
+          pillar: 'Go-to-Market & Customer Adoption',
+          points: [
+            'Supported product positioning, value proposition and customer-facing narratives.',
+            'Aligned product capabilities with customer use cases and measurable ROI.',
+            'Focused on acquiring and onboarding 5–10 enterprise customers within the first six months of product launch.',
+          ],
+        },
+        {
+          pillar: 'Outcome & Value Realisation',
+          points: [
+            'Connected product success metrics with tangible customer business outcomes.',
+            'Established outcome-oriented measures covering decision speed, operational efficiency and business performance.',
+            'Used customer feedback and adoption insights to inform subsequent roadmap priorities.',
+          ],
+        },
+      ],
+      operationalImprovements: [
+        { title: 'From days to now', detail: 'Teams act on what is happening rather than relying on last week’s data.' },
+        { title: 'Single source of truth', detail: 'Connected business data provides a unified view of organisational performance.' },
+        { title: 'Proactive inventory intelligence', detail: 'SKU stockout risks are flagged before they translate into lost revenue.' },
+        { title: 'Discount governance', detail: 'Discount deviations are identified early, improving commercial visibility and control.' },
+      ],
+      quantifiedImpact: [
+        { metric: 'Decisions per leadership meeting', outcome: '2X increase' },
+        { metric: 'Stockout risk flagging', outcome: '30% faster' },
+        { metric: 'Leadership query response time', outcome: '24 hours → 1 minute' },
+      ],
+      successMeasurement: [
+        'Decisions made per leadership meeting.',
+        'Speed of stockout-risk identification.',
+        'Time required to answer leadership queries.',
+      ],
+      measurementNote: 'Baseline values and measurement periods: To be established.',
+      customerVoice: {
+        attribution: 'Head, Enterprise Data — Esme Consumer',
+        quote:
+          'Connected data now reads as a single story. What previously required weeks of analysis can now be understood in minutes and seconds.',
+      },
+      differentiators: [
+        { title: 'Conversational accessibility', detail: 'Analyse enterprise data without SQL or technical expertise.' },
+        { title: 'Evidence-backed intelligence', detail: 'Generate answers through actual computation, not just AI-generated text.' },
+        { title: 'Cross-source analytics', detail: 'Analyse fragmented data without mandatory centralisation.' },
+        { title: 'Governed business semantics', detail: 'Maintain consistent, approved business metrics.' },
+        { title: 'Domain intelligence', detail: 'Apply specialised financial and functional business logic.' },
+        { title: 'Insight-to-action', detail: 'Move beyond reporting to root-cause analysis, recommendations and measurable outcomes.' },
+        { title: 'Enterprise readiness', detail: 'Provide security, governance and flexible deployment options.' },
+      ],
+      businessValueTable: [
+        { dimension: 'Decision Speed', outcome: 'Faster access to business insights' },
+        { dimension: 'Productivity', outcome: 'Reduced manual analysis and reporting' },
+        { dimension: 'Accuracy', outcome: 'Reliable, validated and traceable calculations' },
+        { dimension: 'Visibility', outcome: 'Cross-functional business intelligence' },
+        { dimension: 'Efficiency', outcome: 'Automated monitoring and recurring analysis' },
+        { dimension: 'Financial Performance', outcome: 'Better profitability and working-capital visibility' },
+        { dimension: 'Governance', outcome: 'Stronger security, compliance and auditability' },
+        { dimension: 'Cost Optimisation', outcome: 'Reduced analytical effort and governed AI expenditure' },
+      ],
+      strategicScope: {
+        coreFocus:
+          'Trusted conversational analytics, enterprise data connectivity, governed metrics, evidence-backed execution, domain intelligence, decision recommendations and enterprise security.',
+        deferred: [
+          'Full visual-BI authoring parity with Power BI, Tableau and Qlik.',
+          'Autonomous agents with unrestricted write access.',
+          'Agent and skill marketplace.',
+          'Additional LLM providers and agents before existing quality controls mature.',
+        ],
+      },
+      productSuccessMetrics: [
+        'Analytical answer accuracy and consistency.',
+        'Reduction in time to obtain business insights.',
+        'Reduction in analyst dependency.',
+        'Cross-source query success rate.',
+        'Active adoption across business personas.',
+        'Enterprise customer acquisition and retention.',
+        'Dashboard and scheduled-report usage.',
+        'Recommendation-to-action conversion.',
+        'Measurable customer business outcomes.',
+        'Platform availability, response latency and AI cost per analysis.',
+      ],
+      summaryHeadline:
+        'Full-Insights transforms fragmented enterprise data into trusted intelligence and actionable business decisions.',
+      summaryBody:
+        'It combines conversational AI, governed data understanding, computational analytics, domain expertise and controlled workflow execution into an enterprise decision-intelligence platform.',
+      summaryTagline:
+        'Ask any business question. Get an evidence-backed answer. Understand why it happened. Know what to do next. Track the outcome.',
+    },
   },
   {
     slug: 'dataalign',

@@ -14,6 +14,7 @@ export default function ProductDetailPage({ slug, navigate }) {
   }, [slug]);
 
   const suite = product.suiteDetails;
+  const brief = product.productBrief;
   const visibleCategories = suite
     ? activeCategory === 'ALL'
       ? suite.categories
@@ -47,7 +48,9 @@ export default function ProductDetailPage({ slug, navigate }) {
             {product.shortSummary}
           </p>
           <p className="mono-label" style={{ color: '#94a3b8', marginTop: 14, fontSize: '0.72rem' }}>
-            {product.roleEditableHint} in src/data/portfolioData.js
+            {product.roleEditableHint.startsWith('Editable')
+              ? `${product.roleEditableHint} in src/data/portfolioData.js`
+              : product.roleEditableHint}
           </p>
         </div>
       </section>
@@ -460,56 +463,342 @@ export default function ProductDetailPage({ slug, navigate }) {
         </>
       )}
 
+      {/* Rich Full-Insights Product Brief & Contribution */}
+      {brief && (
+        <>
+          {/* Problem Drivers & Target Users */}
+          <section className="section">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Product Brief · Problem &amp; Personas
+                  </span>
+                  <h2>Why {product.name} Exists &amp; Who It Serves</h2>
+                  <p className="lead">{brief.overviewSub}</p>
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Problem Breakdown (7 Core Gaps)
+                  </span>
+                  <h3>Why Enterprise Decisions Stall</h3>
+                  <ul className="clean-list">
+                    {brief.problemDrivers.map((d) => (
+                      <li key={d.title}>
+                        <strong>{d.title}:</strong> {d.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Users (7 Personas)
+                  </span>
+                  <h3>Executive &amp; Operational Personas</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Persona</th>
+                          <th>Primary Use Cases</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {brief.targetUsers.map((u) => (
+                          <tr key={u.persona}>
+                            <td><strong>{u.persona}</strong></td>
+                            <td>{u.useCases}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* 10 Core Product Capabilities */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Platform Depth · 10 Core Capability Pillars
+                  </span>
+                  <h2>Core Product Capabilities</h2>
+                  <p className="lead">
+                    End-to-end decision-intelligence architecture from conversational querying and live cross-source connectivity to sandboxed analytical execution and enterprise governance.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid-2">
+                {brief.coreCapabilities.map((cap) => (
+                  <article key={cap.num} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      {cap.num} · Capability Pillar
+                    </span>
+                    <h3>{cap.title}</h3>
+                    <ul className="clean-list">
+                      {cap.items.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* My Product Leadership Contribution & Customer Outcomes */}
+          <section className="section">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Leadership Ownership · Product Management
+                  </span>
+                  <h2>My Product Leadership Contribution</h2>
+                  <p className="lead">
+                    End-to-end ownership spanning strategy, discovery, cross-functional execution, GTM adoption, and outcome realisation.
+                  </p>
+                </div>
+                <RoleBadge role={product.ownershipRole} />
+              </div>
+
+              <div className="grid-3">
+                {brief.leadershipContributions.map((c, idx) => (
+                  <article key={c.pillar} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1}
+                    </span>
+                    <h3>{c.pillar}</h3>
+                    <ul className="clean-list">
+                      {c.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+
+              {/* Customer Outcomes & Voice */}
+              <div className="grid-2" style={{ marginTop: 28, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Customer Outcomes · Operational Improvements
+                  </span>
+                  <h3>Operational Transformation</h3>
+                  <ul className="clean-list">
+                    {brief.operationalImprovements.map((op) => (
+                      <li key={op.title}>
+                        <strong>{op.title}:</strong> {op.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <p>“{brief.customerVoice.quote}”</p>
+                    <div className="mono-label" style={{ color: 'var(--blue-600)', marginTop: 8, fontSize: '0.7rem' }}>
+                      — {brief.customerVoice.attribution}
+                    </div>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Reported Impact &amp; Measurement
+                  </span>
+                  <h3>Quantified Business Impact</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>Reported Outcome</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {brief.quantifiedImpact.map((row) => (
+                          <tr key={row.metric}>
+                            <td><strong>{row.metric}</strong></td>
+                            <td className="mono-cell">{row.outcome}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div style={{ marginTop: 10 }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 8 }}>
+                      Customer Success Measurement
+                    </div>
+                    <ul className="clean-list">
+                      {brief.successMeasurement.map((m, idx) => (
+                        <li key={idx}>{m}</li>
+                      ))}
+                    </ul>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--slate-500)', fontStyle: 'italic', marginTop: 8 }}>
+                      {brief.measurementNote}
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Differentiators, Business Value, Strategic Scope & Product Success Metrics */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Competitive Edge (7 Differentiators)
+                  </span>
+                  <h3>Key Product Differentiators</h3>
+                  <ul className="clean-list">
+                    {brief.differentiators.map((d) => (
+                      <li key={d.title}>
+                        <strong>{d.title}:</strong> {d.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Enterprise Impact Matrix
+                  </span>
+                  <h3>Business Value</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Dimension</th>
+                          <th>Expected Outcome</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {brief.businessValueTable.map((row) => (
+                          <tr key={row.dimension}>
+                            <td><strong>{row.dimension}</strong></td>
+                            <td>{row.outcome}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 24, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Product Discipline · Trade-offs
+                  </span>
+                  <h3>Strategic Scope</h3>
+                  <div className="case-block">
+                    <h4>Core Focus</h4>
+                    <p className="body-sm">{brief.strategicScope.coreFocus}</p>
+                  </div>
+                  <div style={{ marginTop: 6 }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 8 }}>
+                      Intentionally Deferred Capabilities
+                    </div>
+                    <ul className="clean-list">
+                      {brief.strategicScope.deferred.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    North Star &amp; Telemetry (10 KPIs)
+                  </span>
+                  <h3>Product Success Metrics</h3>
+                  <ul className="clean-list">
+                    {brief.productSuccessMetrics.map((m, idx) => (
+                      <li key={idx}>{m}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+
+              {/* Product Summary Banner */}
+              <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Product Summary
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{brief.summaryHeadline}</h2>
+                <p className="lead lead--dark" style={{ marginTop: 10 }}>
+                  {brief.summaryBody}
+                </p>
+                <p style={{ fontWeight: 700, color: '#93c5fd', marginTop: 14, fontSize: '1.05rem' }}>
+                  {brief.summaryTagline}
+                </p>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* My Contributions & Business Impact (Editable, Zero Fabrication) */}
       <section className={`section${suite ? ' section--subtle' : ''}`}>
         <div className="container">
-          <div className="grid-2" style={{ alignItems: 'start' }}>
-            <article className="card">
-              <div className="card-top-row">
-                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
-                  05 · Ownership &amp; Contributions
-                </span>
-                <RoleBadge role={product.ownershipRole} />
-              </div>
-              <h2>My Contributions</h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {product.contributions.map((item, idx) => (
-                  <div key={idx} className="placeholder-inline">
-                    {item}
-                  </div>
-                ))}
-              </div>
-            </article>
+          {!brief && (
+            <div className="grid-2" style={{ alignItems: 'start' }}>
+              <article className="card">
+                <div className="card-top-row">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    05 · Ownership &amp; Contributions
+                  </span>
+                  <RoleBadge role={product.ownershipRole} />
+                </div>
+                <h2>My Contributions</h2>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {product.contributions.map((item, idx) => (
+                    <div key={idx} className="placeholder-inline">
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </article>
 
-            <article className="card">
-              <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
-                06 · Measurable Value
-              </span>
-              <h2>Business Impact</h2>
-              <p className="body-sm">
-                Verified metrics slot cleanly below — no numbers have been fabricated.
-              </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {product.businessImpact.map((b, idx) => (
-                  <div key={idx} className="placeholder-inline">
-                    <div className="mono-label" style={{ color: 'var(--blue-600)', fontSize: '0.7rem' }}>
-                      {b.label}
+              <article className="card">
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  06 · Measurable Value
+                </span>
+                <h2>Business Impact</h2>
+                <p className="body-sm">
+                  Verified metrics slot cleanly below — no numbers have been fabricated.
+                </p>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {product.businessImpact.map((b, idx) => (
+                    <div key={idx} className="placeholder-inline">
+                      <div className="mono-label" style={{ color: 'var(--blue-600)', fontSize: '0.7rem' }}>
+                        {b.label}
+                      </div>
+                      <div style={{ fontWeight: 700, color: 'var(--slate-900)', marginTop: 3 }}>
+                        {b.metric}
+                      </div>
                     </div>
-                    <div style={{ fontWeight: 700, color: 'var(--slate-900)', marginTop: 3 }}>
-                      {b.metric}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
+                  ))}
+                </div>
+              </article>
+            </div>
+          )}
 
           {/* Product Switcher */}
           <div
             style={{
-              marginTop: 42,
-              paddingTop: 24,
-              borderTop: '1px solid var(--slate-200)',
+              marginTop: brief ? 0 : 42,
+              paddingTop: brief ? 0 : 24,
+              borderTop: brief ? 'none' : '1px solid var(--slate-200)',
               display: 'flex',
               justifyContent: 'space-between',
               flexWrap: 'wrap',

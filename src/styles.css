@@ -1059,6 +1059,16 @@ h3, .h3 {
   color: var(--white);
 }
 
+.suite-quote {
+  background: var(--blue-50);
+  border-left: 3px solid var(--blue-600);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 18px;
+  color: var(--slate-800, #1e293b);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
 /* Enterprise Project Status Pills & Overview Grid */
 .status-pill {
   display: inline-flex;
