@@ -16,6 +16,8 @@ export default function ProductDetailPage({ slug, navigate }) {
   const suite = product.suiteDetails;
   const brief = product.productBrief;
   const da = product.dataAlignBrief;
+  const cr = product.codeRenewBrief;
+  const mo = product.machineOpsBrief;
   const visibleCategories = suite
     ? activeCategory === 'ALL'
       ? suite.categories
@@ -1041,10 +1043,565 @@ export default function ProductDetailPage({ slug, navigate }) {
         </>
       )}
 
+      {/* Rich Code Renew Product Overview, Architecture & Competitive Positioning */}
+      {cr && (
+        <>
+          {/* Positioning, Stats, Problem Breakdown & Target Audience */}
+          <section className="section">
+            <div className="container">
+              <div className="suite-positioning dark-surface" style={{ marginBottom: 26 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Product Positioning
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{cr.positioning}</h2>
+                <p className="lead lead--dark" style={{ marginTop: 10 }}>
+                  {cr.oneLiner}
+                </p>
+              </div>
+
+              <div className="suite-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginBottom: 26 }}>
+                {cr.stats.map((st) => (
+                  <div key={st.label} className="suite-stat-card">
+                    <div className="suite-stat-value">{st.value}</div>
+                    <div className="mono-label" style={{ color: 'var(--slate-600)', fontSize: '0.7rem' }}>
+                      {st.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Problem Breakdown (9 Modernization Gaps)
+                  </span>
+                  <h3>Why Legacy Modernization Breaks Down</h3>
+                  <ul className="clean-list">
+                    {cr.problems.map((p) => (
+                      <li key={p.title}>
+                        <strong>{p.title}:</strong> {p.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Customers &amp; Users
+                  </span>
+                  <h3>Customer Segments &amp; Personas</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {cr.customerSegments.map((seg) => (
+                      <div key={seg.segment} className="case-block" style={{ padding: '12px 15px' }}>
+                        <h4>{seg.segment}</h4>
+                        <p className="body-sm">{seg.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div style={{ marginTop: 12, paddingTop: 14, borderTop: '1px solid var(--slate-200)' }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 10 }}>
+                      Key Users (10 Roles)
+                    </div>
+                    <div className="chip-row">
+                      {cr.keyUsers.map((u) => (
+                        <span key={u} className="tech-chip">{u}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Value Proposition, Solution Overview & 5-Layer Architecture */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Stakeholder Value (8 Groups)
+                  </span>
+                  <h3>Value Proposition</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Stakeholder</th>
+                          <th>Value</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cr.valuePropositionTable.map((row) => (
+                          <tr key={row.stakeholder}>
+                            <td><strong>{row.stakeholder}</strong></td>
+                            <td>{row.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Solution Overview (10 Capabilities)
+                  </span>
+                  <h3>Platform Capabilities</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Capability</th>
+                          <th>Key Functionality</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cr.solutionCapabilities.map((row) => (
+                          <tr key={row.capability}>
+                            <td><strong>{row.capability}</strong></td>
+                            <td>{row.functionality}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <div className="card" style={{ marginTop: 26 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  Product Architecture · 5 Layers · 13 Epics
+                </span>
+                <h3>Layered Architecture &amp; Epic Map</h3>
+                <div className="suite-table-wrap">
+                  <table className="suite-table">
+                    <thead>
+                      <tr>
+                        <th>Layer</th>
+                        <th>Epics</th>
+                        <th>Purpose</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {cr.architectureTable.map((row) => (
+                        <tr key={row.layer}>
+                          <td><strong>{row.layer}</strong></td>
+                          <td className="mono-cell" style={{ whiteSpace: 'normal' }}>{row.epics}</td>
+                          <td>{row.purpose}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Differentiators & Competitive Landscape */}
+          <section className="section">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Competitive Edge (7 Pillars)
+                  </span>
+                  <h3>Key Differentiators</h3>
+                  <ul className="clean-list">
+                    {cr.differentiators.map((d) => (
+                      <li key={d.title}>
+                        <strong>{d.title}:</strong> {d.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Market Context
+                  </span>
+                  <h3>Competitive Landscape</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Competitor</th>
+                          <th>Key Capabilities</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cr.competitors.map((row) => (
+                          <tr key={row.competitor}>
+                            <td><strong>{row.competitor}</strong></td>
+                            <td>{row.capabilities}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Strategic Positioning
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{cr.strategicPositioning}</h2>
+              </div>
+            </div>
+          </section>
+
+          {/* My Contributions & Business Impact */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    08 · Ownership &amp; Leadership
+                  </span>
+                  <h2>My Contributions</h2>
+                  <p className="lead">
+                    End-to-end product leadership spanning evidence-first positioning, 5-layer / 13-epic architecture, AI governance, competitive strategy, and roadmap prioritization.
+                  </p>
+                </div>
+                <RoleBadge role={product.ownershipRole} />
+              </div>
+
+              <div className="grid-3">
+                {cr.myContributions.map((item, idx) => (
+                  <article key={item.title} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1}
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p className="body-sm">{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 28, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    09 · Strategic &amp; Expected Business Impact
+                  </span>
+                  <h3>Business Impact Matrix</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Business Dimension</th>
+                          <th>Expected Impact</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {cr.strategicBusinessImpact.map((row) => (
+                          <tr key={row.dimension}>
+                            <td><strong>{row.dimension}</strong></td>
+                            <td>{row.impact}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Impact Measurement (7 KPIs)
+                  </span>
+                  <h3>Business Impact Measurement Framework</h3>
+                  <ul className="clean-list">
+                    {cr.measurementFramework.map((metric, idx) => (
+                      <li key={idx}>{metric}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
+      {/* Rich MachineOps Product Brief, Architecture, PM Contributions & Metrics */}
+      {mo && (
+        <>
+          {/* Core Promise, Vision/Mission/Positioning & Stats */}
+          <section className="section">
+            <div className="container">
+              <div className="suite-positioning dark-surface" style={{ marginBottom: 26 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Core Promise · {mo.architectureModel}
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{mo.corePromise}</h2>
+                <div className="grid-3" style={{ marginTop: 22 }}>
+                  <div className="kpi-card">
+                    <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.7rem' }}>Vision</div>
+                    <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginTop: 6, lineHeight: 1.55 }}>{mo.vision}</p>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.7rem' }}>Mission</div>
+                    <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginTop: 6, lineHeight: 1.55 }}>{mo.mission}</p>
+                  </div>
+                  <div className="kpi-card">
+                    <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.7rem' }}>Positioning</div>
+                    <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginTop: 6, lineHeight: 1.55 }}>{mo.positioning}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="suite-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginBottom: 26 }}>
+                {mo.stats.map((st) => (
+                  <div key={st.label} className="suite-stat-card">
+                    <div className="suite-stat-value">{st.value}</div>
+                    <div className="mono-label" style={{ color: 'var(--slate-600)', fontSize: '0.7rem' }}>
+                      {st.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Problem Breakdown (6 Enterprise Gaps)
+                  </span>
+                  <h3>Enterprise MLOps Challenges</h3>
+                  <ul className="clean-list">
+                    {mo.problems.map((p) => (
+                      <li key={p.title}>
+                        <strong>{p.title}:</strong> {p.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Target Customers:</strong> {mo.targetCustomers}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Personas (7 Roles)
+                  </span>
+                  <h3>Enterprise ML Stakeholders</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Persona</th>
+                          <th>Primary Need</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {mo.personas.map((row) => (
+                          <tr key={row.persona}>
+                            <td><strong>{row.persona}</strong></td>
+                            <td>{row.need}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Capabilities, Differentiators & 7-Step User Journey */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Platform Scope (10 Capabilities)
+                  </span>
+                  <h3>Core Product Capabilities</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Capability</th>
+                          <th>Key Functionality</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {mo.capabilities.map((row) => (
+                          <tr key={row.capability}>
+                            <td><strong>{row.capability}</strong></td>
+                            <td>{row.functionality}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Value Proposition &amp; Differentiators
+                  </span>
+                  <h3>6 Core Differentiators</h3>
+                  <ul className="clean-list">
+                    {mo.differentiators.map((d) => (
+                      <li key={d.title}>
+                        <strong>{d.title}:</strong> {d.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="placeholder-inline" style={{ marginTop: 8, fontSize: '0.82rem' }}>
+                    {mo.differentiatorNote}
+                  </div>
+                </article>
+              </div>
+
+              {/* 7-Step End-to-End User Journey */}
+              <div className="card" style={{ marginTop: 26 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  End-to-End User Journey (7 Stages)
+                </span>
+                <h3>From Onboarding to Governed Production &amp; FinOps</h3>
+                <div className="grid-3" style={{ marginTop: 8 }}>
+                  {mo.userJourney.map((step) => (
+                    <div key={step.step} className="case-block" style={{ padding: 15 }}>
+                      <h4>{step.step} · {step.title}</h4>
+                      <p className="body-sm">{step.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Technical Architecture, Deployment & Competitive Landscape */}
+          <section className="section">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Technical Architecture &amp; Deployment
+                  </span>
+                  <h3>{mo.architectureModel}</h3>
+                  <ul className="clean-list">
+                    {mo.architectureDetailLayers.map((l) => (
+                      <li key={l.layer}>
+                        <strong>{l.layer}:</strong> {l.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Deployment Model:</strong> {mo.deploymentNote}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Market Context (5 Categories)
+                  </span>
+                  <h3>Competitive Landscape</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Category</th>
+                          <th>Competitors</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {mo.competitors.map((row) => (
+                          <tr key={row.category}>
+                            <td><strong>{row.category}</strong></td>
+                            <td>{row.competitors}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Competitive Positioning:</strong> {mo.competitivePositioning}
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Product Management Contribution, Business Impact & Proposed Success Metrics */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    10 · Product Management Contribution
+                  </span>
+                  <h2>My Product Leadership Contribution</h2>
+                  <p className="lead">
+                    End-to-end ownership spanning strategy, discovery, 15-epic / 125-item P0–P3 roadmap prioritisation, requirements engineering, governance, and GTM enablement.
+                  </p>
+                </div>
+                <RoleBadge role={product.ownershipRole} />
+              </div>
+
+              <div className="grid-3">
+                {mo.pmContributions.map((item, idx) => (
+                  <article key={item.title} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1}
+                    </span>
+                    <h3>{item.title}</h3>
+                    <p className="body-sm">{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 28, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    11 · Expected Business Outcomes
+                  </span>
+                  <h3>Business Impact</h3>
+                  <ul className="clean-list">
+                    {mo.expectedOutcomes.map((o) => (
+                      <li key={o.title}>
+                        <strong>{o.title}:</strong> {o.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    12 · Proposed Success Metrics (9 KPIs)
+                  </span>
+                  <h3>Success Metrics &amp; Targets</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Metric</th>
+                          <th>Proposed Target</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {mo.successMetrics.map((row) => (
+                          <tr key={row.metric}>
+                            <td><strong>{row.metric}</strong></td>
+                            <td className="mono-cell">{row.target}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="placeholder-inline" style={{ marginTop: 10, fontSize: '0.82rem' }}>
+                    {mo.metricsNote}
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* My Contributions & Business Impact (Editable, Zero Fabrication) */}
       <section className={`section${suite ? ' section--subtle' : ''}`}>
         <div className="container">
-          {!brief && !da && (
+          {!brief && !da && !cr && !mo && (
             <div className="grid-2" style={{ alignItems: 'start' }}>
               <article className="card">
                 <div className="card-top-row">
@@ -1090,9 +1647,9 @@ export default function ProductDetailPage({ slug, navigate }) {
           {/* Product Switcher */}
           <div
             style={{
-              marginTop: brief || da ? 0 : 42,
-              paddingTop: brief || da ? 0 : 24,
-              borderTop: brief || da ? 'none' : '1px solid var(--slate-200)',
+              marginTop: brief || da || cr || mo ? 0 : 42,
+              paddingTop: brief || da || cr || mo ? 0 : 24,
+              borderTop: brief || da || cr || mo ? 'none' : '1px solid var(--slate-200)',
               display: 'flex',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
