@@ -18,6 +18,7 @@ export default function ProductDetailPage({ slug, navigate }) {
   const da = product.dataAlignBrief;
   const cr = product.codeRenewBrief;
   const mo = product.machineOpsBrief;
+  const orch = product.orchestrationBrief;
   const visibleCategories = suite
     ? activeCategory === 'ALL'
       ? suite.categories
@@ -1598,10 +1599,425 @@ export default function ProductDetailPage({ slug, navigate }) {
         </>
       )}
 
+      {/* Rich OrchestrationAI Product Brief, 12-Layer Architecture, AU Bank Impact & Governance */}
+      {orch && (
+        <>
+          {/* Core Architecture Chain, Scale Stats & Customer Success Spotlight */}
+          <section className="section">
+            <div className="container">
+              <div className="suite-positioning dark-surface" style={{ marginBottom: 26 }}>
+                <div className="card-top-row">
+                  <span className="mono-label" style={{ color: '#93c5fd' }}>
+                    Proven Customer Success · {orch.customerSuccess.client}
+                  </span>
+                  <span className="status-pill status-pill--dark">
+                    {orch.customerSuccess.useCase}
+                  </span>
+                </div>
+                <h2 style={{ color: '#fff', marginTop: 10 }}>
+                  {orch.customerSuccess.outcome}
+                </h2>
+                <div className="grid-3" style={{ marginTop: 20 }}>
+                  {orch.customerSuccess.metrics.map((m) => (
+                    <div key={m.label} className="kpi-card">
+                      <div style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 800, color: '#fff', lineHeight: 1.1 }}>
+                        {m.value}
+                      </div>
+                      <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.72rem', marginTop: 6 }}>
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{ marginTop: 18 }}>
+                  <div className="mono-label" style={{ color: '#94a3b8', fontSize: '0.7rem', marginBottom: 8 }}>
+                    Regulated BFSI Integrations
+                  </div>
+                  <div className="arch-nodes">
+                    {orch.customerSuccess.integrations.map((intg) => (
+                      <span key={intg} className="arch-node">{intg}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Platform Scale & Core Hierarchy */}
+              <div className="suite-stats" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', marginBottom: 22 }}>
+                {orch.stats.map((st) => (
+                  <div key={st.label} className="suite-stat-card">
+                    <div className="suite-stat-value">{st.value}</div>
+                    <div className="mono-label" style={{ color: 'var(--slate-600)', fontSize: '0.7rem' }}>
+                      {st.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="card" style={{ marginBottom: 26 }}>
+                <div className="card-top-row">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Core Architecture &amp; Vision Pillars
+                  </span>
+                  <span className="placeholder-tag">{orch.owner}</span>
+                </div>
+                <div className="suite-hierarchy-chain">
+                  {orch.coreArchChain.map((node, idx) => (
+                    <React.Fragment key={node}>
+                      <span className="suite-chain-node">{node}</span>
+                      {idx < orch.coreArchChain.length - 1 && (
+                        <span className="suite-chain-arrow" aria-hidden="true">→</span>
+                      )}
+                    </React.Fragment>
+                  ))}
+                </div>
+                <div className="grid-2" style={{ marginTop: 10 }}>
+                  {orch.visionPillars.map((vp, idx) => (
+                    <div key={vp.title} className="case-block" style={{ padding: 14 }}>
+                      <h4>0{idx + 1} · {vp.title}</h4>
+                      <p className="body-sm">{vp.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Problem Statement & Target Customers */}
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Problem Statement (6 Enterprise Gaps)
+                  </span>
+                  <h3>Challenges in Regulated AI Automation</h3>
+                  <ul className="clean-list">
+                    {orch.problems.map((p) => (
+                      <li key={p.title}>
+                        <strong>{p.title}:</strong> {p.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: 12, paddingTop: 14, borderTop: '1px solid var(--slate-200)' }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 10 }}>
+                      Priority Use Cases
+                    </div>
+                    <div className="chip-row">
+                      {orch.priorityUseCases.map((uc) => (
+                        <span key={uc} className="tech-chip">{uc}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Customers &amp; Users (7 Personas)
+                  </span>
+                  <h3>Enterprise Stakeholders</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Customer / User</th>
+                          <th>Requirement</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.targetUsers.map((row) => (
+                          <tr key={row.user}>
+                            <td><strong>{row.user}</strong></td>
+                            <td>{row.requirement}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Core Platform Epics & How It Works */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    05 · Core Platform Epics (6 Epics · 18 Features · 63 Components)
+                  </span>
+                  <h3>Platform Epics &amp; Capabilities</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Epic</th>
+                          <th>Key Capabilities</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.coreEpics.map((row) => (
+                          <tr key={row.epic}>
+                            <td><strong>{row.epic}</strong></td>
+                            <td>{row.capabilities}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    06 · Runtime Execution Flow
+                  </span>
+                  <h3>How OrchestrationAI Works</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {orch.howItWorks.map((item) => (
+                      <div key={item.step} className="case-block" style={{ padding: '12px 15px' }}>
+                        <h4>{item.step} · {item.actor}</h4>
+                        <p className="body-sm">{item.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="suite-quote" style={{ marginTop: 8 }}>
+                    <strong>{orch.howItWorksFooter}</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* 12-Layer Platform Architecture, Governance & Deployment */}
+          <section className="section">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    07 · 12-Layer Platform Architecture
+                  </span>
+                  <h3>Complete Enterprise Stack</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Layer</th>
+                          <th>Core Capabilities</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.platformArchitecture.map((row) => (
+                          <tr key={row.layer}>
+                            <td><strong>{row.layer}</strong></td>
+                            <td>{row.capabilities}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                  <article className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      08 · Governance, Security &amp; Compliance
+                    </span>
+                    <h3>Enterprise Trust &amp; Regulatory Controls</h3>
+                    <ul className="clean-list">
+                      {orch.governanceControls.map((g) => (
+                        <li key={g.area}>
+                          <strong>{g.area}:</strong> {g.detail}
+                        </li>
+                      ))}
+                    </ul>
+                    <div style={{ marginTop: 12, paddingTop: 14, borderTop: '1px solid var(--slate-200)' }}>
+                      <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 10 }}>
+                        Nine Governance Pillars
+                      </div>
+                      <div className="chip-row">
+                        {orch.nineGovernancePillars.map((p) => (
+                          <span key={p} className="tech-chip">{p}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+
+                  <article className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      09 · Deployment Options
+                    </span>
+                    <h3>Cloud- &amp; Model-Agnostic Infrastructure</h3>
+                    <div className="suite-table-wrap">
+                      <table className="suite-table">
+                        <thead>
+                          <tr>
+                            <th>Infrastructure</th>
+                            <th>Supported Platforms</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {orch.deploymentOptions.map((row) => (
+                            <tr key={row.infra}>
+                              <td><strong>{row.infra}</strong></td>
+                              <td>{row.platforms}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Differentiators, Business Value, Success Metrics, Risks & Roadmap */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    10 · Competitive Differentiators (7 Pillars)
+                  </span>
+                  <h3>Why OrchestrationAI Wins</h3>
+                  <ul className="clean-list">
+                    {orch.differentiators.map((d) => (
+                      <li key={d.title}>
+                        <strong>{d.title}:</strong> {d.detail}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    12 · Business Value (8 Drivers)
+                  </span>
+                  <h3>Enterprise Value Drivers</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Value Driver</th>
+                          <th>Business Impact</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.businessValue.map((row) => (
+                          <tr key={row.driver}>
+                            <td><strong>{row.driver}</strong></td>
+                            <td>{row.impact}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 24, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    13 · Success Metrics (9 KPIs)
+                  </span>
+                  <h3>KPIs &amp; Policy Targets</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>KPI</th>
+                          <th>Target / Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.successMetrics.map((row) => (
+                          <tr key={row.kpi}>
+                            <td><strong>{row.kpi}</strong></td>
+                            <td className="mono-cell">{row.status}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    14 · Key Risks &amp; Mitigation
+                  </span>
+                  <h3>AI &amp; Compliance Risk Controls</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Risk</th>
+                          <th>Mitigation</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orch.risksAndMitigation.map((row) => (
+                          <tr key={row.risk}>
+                            <td><strong>{row.risk}</strong></td>
+                            <td>{row.mitigation}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              {/* Known Gaps & Roadmap */}
+              <div className="grid-2" style={{ marginTop: 24, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    15 · Known Gaps (Honest Assessment)
+                  </span>
+                  <h3>Current Platform Gaps</h3>
+                  <ul className="clean-list">
+                    {orch.knownGaps.map((g, idx) => (
+                      <li key={idx}>{g}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    15 · Product Evolution
+                  </span>
+                  <h3>Roadmap Opportunities</h3>
+                  <ul className="clean-list">
+                    {orch.roadmapOpportunities.map((r, idx) => (
+                      <li key={idx}>{r}</li>
+                    ))}
+                  </ul>
+                </article>
+              </div>
+
+              {/* Product Summary Banner */}
+              <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  16 · Product Summary
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>OrchestrationAI at a Glance</h2>
+                <div className="grid-3" style={{ marginTop: 20 }}>
+                  {orch.productSummary.map((item) => (
+                    <div key={item.label} className="kpi-card">
+                      <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.7rem' }}>
+                        {item.label}
+                      </div>
+                      <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginTop: 6, lineHeight: 1.55 }}>
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* My Contributions & Business Impact (Editable, Zero Fabrication) */}
       <section className={`section${suite ? ' section--subtle' : ''}`}>
         <div className="container">
-          {!brief && !da && !cr && !mo && (
+          {!brief && !da && !cr && !mo && !orch && (
             <div className="grid-2" style={{ alignItems: 'start' }}>
               <article className="card">
                 <div className="card-top-row">
@@ -1647,9 +2063,9 @@ export default function ProductDetailPage({ slug, navigate }) {
           {/* Product Switcher */}
           <div
             style={{
-              marginTop: brief || da || cr || mo ? 0 : 42,
-              paddingTop: brief || da || cr || mo ? 0 : 24,
-              borderTop: brief || da || cr || mo ? 'none' : '1px solid var(--slate-200)',
+              marginTop: brief || da || cr || mo || orch ? 0 : 42,
+              paddingTop: brief || da || cr || mo || orch ? 0 : 24,
+              borderTop: brief || da || cr || mo || orch ? 'none' : '1px solid var(--slate-200)',
               display: 'flex',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
