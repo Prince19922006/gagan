@@ -67,9 +67,9 @@ export default function ProjectDetailPage({ slug, navigate }) {
               {bp.journeyStates && (
                 <div className="card" style={{ marginBottom: 24 }}>
                   <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
-                    Orchestrated Journey State Machine
+                    {bp.journeyLabel || 'Orchestrated Journey State Machine'}
                   </span>
-                  <h3>End-to-End Assisted Origination Flow</h3>
+                  <h3>{bp.journeyTitle || 'End-to-End Assisted Origination Flow'}</h3>
                   <div className="suite-hierarchy-chain">
                     {bp.journeyStates.map((state, idx) => (
                       <React.Fragment key={state}>
@@ -157,11 +157,40 @@ export default function ProjectDetailPage({ slug, navigate }) {
                       </div>
                     ))}
                   </div>
-                  <ul className="clean-list" style={{ marginTop: 6 }}>
-                    {bp.businessValueDetails.map((item, idx) => (
-                      <li key={idx}>{item}</li>
+                  {bp.businessValueTables &&
+                    bp.businessValueTables.map((tbl) => (
+                      <div key={tbl.title} style={{ marginTop: 12 }}>
+                        <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 8 }}>
+                          {tbl.title}
+                        </div>
+                        <div className="suite-table-wrap">
+                          <table className="suite-table">
+                            <thead>
+                              <tr>
+                                {tbl.columns.map((col) => (
+                                  <th key={col}>{col}</th>
+                                ))}
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {tbl.rows.map((row, rIdx) => (
+                                <tr key={rIdx}>
+                                  <td><strong>{row[0]}</strong></td>
+                                  <td className="mono-cell">{row[1]}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
                     ))}
-                  </ul>
+                  {bp.businessValueDetails && bp.businessValueDetails.length > 0 && (
+                    <ul className="clean-list" style={{ marginTop: 8 }}>
+                      {bp.businessValueDetails.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
                 </article>
               </div>
             </div>
@@ -176,11 +205,37 @@ export default function ProjectDetailPage({ slug, navigate }) {
                     05 · Risks &amp; Mitigation
                   </span>
                   <h2>Risk Governance &amp; Controls</h2>
-                  <ul className="clean-list">
-                    {bp.risksAndMitigation.map((item, idx) => (
-                      <li key={idx}>{item}</li>
-                    ))}
-                  </ul>
+                  {bp.risksTable && bp.risksTable.length > 0 ? (
+                    <div className="suite-table-wrap">
+                      <table className="suite-table">
+                        <thead>
+                          <tr>
+                            <th style={{ width: '38%' }}>Key Risk / Challenge</th>
+                            <th>Mitigation</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {bp.risksTable.map((row, idx) => (
+                            <tr key={idx}>
+                              <td><strong>{row.risk}</strong></td>
+                              <td>{row.mitigation}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  ) : (
+                    <ul className="clean-list">
+                      {bp.risksAndMitigation.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {bp.governanceNote && (
+                    <div className="suite-quote" style={{ marginTop: 12 }}>
+                      {bp.governanceNote}
+                    </div>
+                  )}
                 </article>
 
                 {bp.lessonsLearned && (
@@ -197,6 +252,22 @@ export default function ProjectDetailPage({ slug, navigate }) {
                   </article>
                 )}
               </div>
+
+              {bp.objective && (
+                <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                  <span className="mono-label" style={{ color: '#93c5fd' }}>
+                    Overall Project Objective
+                  </span>
+                  <h2 style={{ color: '#fff', marginTop: 8, fontSize: 'clamp(1.25rem, 2.2vw, 1.65rem)', lineHeight: 1.35 }}>
+                    {bp.objective.headline}
+                  </h2>
+                  {bp.objective.strategicGoal && (
+                    <p className="lead lead--dark" style={{ marginTop: 10, color: '#93c5fd', fontWeight: 600 }}>
+                      Strategic Business Goal: {bp.objective.strategicGoal}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div
                 style={{

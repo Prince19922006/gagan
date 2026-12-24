@@ -19,6 +19,7 @@ export default function ProductDetailPage({ slug, navigate }) {
   const cr = product.codeRenewBrief;
   const mo = product.machineOpsBrief;
   const orch = product.orchestrationBrief;
+  const vi = product.visionIncBrief;
   const visibleCategories = suite
     ? activeCategory === 'ALL'
       ? suite.categories
@@ -2014,10 +2015,494 @@ export default function ProductDetailPage({ slug, navigate }) {
         </>
       )}
 
+      {/* Rich VisionInc Product Brief, Pricing, Workflow, PM Contribution & Pre-Release Priorities */}
+      {vi && (
+        <>
+          {/* Product Metadata, Promise, Definition & Business Challenges */}
+          <section className="section">
+            <div className="container">
+              <div className="suite-positioning dark-surface" style={{ marginBottom: 26 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  Product Promise · VisionInc | CoreOps.AI
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{vi.promise}</h2>
+                <p style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 12, fontStyle: 'italic' }}>
+                  {vi.evidenceNote}
+                </p>
+              </div>
+
+              <div className="card" style={{ marginBottom: 24 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  Product Snapshot
+                </span>
+                <div className="project-kv-grid">
+                  {vi.attributes.map((attr) => (
+                    <div key={attr.label} className="project-kv-item">
+                      <div className="mono-label" style={{ color: 'var(--slate-500)', fontSize: '0.7rem' }}>
+                        {attr.label}
+                      </div>
+                      <div style={{ fontWeight: 600, color: 'var(--slate-900)', marginTop: 4, fontSize: '0.92rem' }}>
+                        {attr.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    02 · Business Challenges
+                  </span>
+                  <h3>{vi.coreProblemQuote}</h3>
+                  <ul className="clean-list">
+                    {vi.challenges.map((c) => (
+                      <li key={c.title}>
+                        <strong>{c.title}:</strong> {c.detail}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Business Consequence:</strong> {vi.businessConsequence}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    01 · Product Boundaries &amp; Core Platform Features
+                  </span>
+                  <h3>What VisionInc Is Not</h3>
+                  <ul className="clean-list">
+                    {vi.notList.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                  </ul>
+                  <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid var(--slate-200)' }}>
+                    <div className="mono-label" style={{ color: 'var(--slate-500)', marginBottom: 10 }}>
+                      8 Core Platform Features
+                    </div>
+                    <ul className="clean-list">
+                      {vi.corePlatformFeatures.map((f) => (
+                        <li key={f.title}>
+                          <strong>{f.title}:</strong> {f.detail}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* 5 Detection Categories, 5-Step Workflow & Manufacturing Safety Example */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="card" style={{ marginBottom: 24 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  03 · AI Detection Categories (5 Domains)
+                </span>
+                <h3>Product Capabilities Matrix</h3>
+                <div className="suite-table-wrap">
+                  <table className="suite-table">
+                    <thead>
+                      <tr>
+                        <th>Category</th>
+                        <th>Key Capabilities</th>
+                        <th>Business Application</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {vi.detectionCategories.map((row) => (
+                        <tr key={row.category}>
+                          <td><strong>{row.category}</strong></td>
+                          <td>{row.capabilities}</td>
+                          <td>{row.application}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p style={{ fontSize: '0.8rem', color: 'var(--slate-500)', fontStyle: 'italic', marginTop: 8 }}>
+                  {vi.detectionNote}
+                </p>
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    04 · How It Works (5-Step Workflow)
+                  </span>
+                  <h3>From Camera Feed to Proactive Action</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {vi.workflowSteps.map((s) => (
+                      <div key={s.step} className="case-block" style={{ padding: '12px 15px' }}>
+                        <h4>{s.step} · {s.title}</h4>
+                        <p className="body-sm">{s.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Applied Scenario
+                  </span>
+                  <h3>{vi.practicalExample.title}</h3>
+                  <p className="body-sm"><strong>{vi.practicalExample.scenario}</strong></p>
+                  <ul className="clean-list">
+                    {vi.practicalExample.steps.map((st, idx) => (
+                      <li key={idx}>{st}</li>
+                    ))}
+                  </ul>
+                  <div className="suite-quote" style={{ marginTop: 12 }}>
+                    {vi.practicalExample.techNote}
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* Business Value, Before/After, Differentiators & Competitive Landscape */}
+          <section className="section">
+            <div className="container">
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    05 · Business Value Proposition
+                  </span>
+                  <h3>6 Core Value Drivers</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Value Driver</th>
+                          <th>Business Value</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.valueDrivers.map((row) => (
+                          <tr key={row.driver}>
+                            <td><strong>{row.driver}</strong></td>
+                            <td>{row.value}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Expected Business Outcomes
+                  </span>
+                  <h3>Current State vs With VisionInc</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Current State</th>
+                          <th>With VisionInc</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.beforeAfter.map((row) => (
+                          <tr key={row.current}>
+                            <td>{row.current}</td>
+                            <td><strong>{row.withVisionInc}</strong></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 24, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    06 · Key Differentiators (9 Advantages)
+                  </span>
+                  <h3>Customer Advantages</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Differentiator</th>
+                          <th>Customer Advantage</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.differentiators.map((row) => (
+                          <tr key={row.differentiator}>
+                            <td><strong>{row.differentiator}</strong></td>
+                            <td>{row.advantage}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                  <article className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      ROI &amp; Pilot Validation
+                    </span>
+                    <h3>Recommended Pilot KPIs</h3>
+                    <ul className="clean-list">
+                      {vi.pilotKpis.map((kpi, idx) => (
+                        <li key={idx}>{kpi}</li>
+                      ))}
+                    </ul>
+                    <div className="placeholder-inline" style={{ marginTop: 8, fontSize: '0.82rem' }}>
+                      {vi.pilotApproach}
+                    </div>
+                  </article>
+
+                  <article className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      Competitive Landscape
+                    </span>
+                    <h3>Market Participants</h3>
+                    <ul className="clean-list">
+                      {vi.competitors.map((c) => (
+                        <li key={c.group}>
+                          <strong>{c.group}:</strong> {c.names}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="placeholder-inline" style={{ marginTop: 8, fontSize: '0.82rem' }}>
+                      {vi.intendedDifferentiation}
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Target Market, Commercial Model (INR Pricing), Strategy & Roadmap */}
+          <section className="section section--subtle">
+            <div className="container">
+              <div className="card" style={{ marginBottom: 24 }}>
+                <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                  07 · Commercial Model &amp; Packaging
+                </span>
+                <h3>Subscription + Per-Camera Pricing</h3>
+                <div className="suite-quote" style={{ marginBottom: 12 }}>
+                  <strong>{vi.pricingFormula}</strong>
+                </div>
+                <div className="suite-table-wrap">
+                  <table className="suite-table">
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Starter</th>
+                        <th>Mid-Market</th>
+                        <th>Enterprise</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {vi.pricingRows.map((row) => (
+                        <tr key={row.param}>
+                          <td><strong>{row.param}</strong></td>
+                          <td className="mono-cell">{row.starter}</td>
+                          <td className="mono-cell">{row.midMarket}</td>
+                          <td className="mono-cell">{row.enterprise}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p style={{ fontSize: '0.8rem', color: 'var(--slate-500)', fontStyle: 'italic', marginTop: 10 }}>
+                  {vi.pricingNote}
+                </p>
+
+                <div className="grid-3" style={{ marginTop: 16 }}>
+                  {vi.commercialStrategy.map((cs, idx) => (
+                    <div key={cs.phase} className="case-block" style={{ padding: 14 }}>
+                      <h4>0{idx + 1} · {cs.phase}</h4>
+                      <p className="body-sm">{cs.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid-2" style={{ alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Target Industries (8 Verticals)
+                  </span>
+                  <h3>Market Applications</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Industry</th>
+                          <th>Potential Applications</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.targetIndustries.map((row) => (
+                          <tr key={row.industry}>
+                            <td><strong>{row.industry}</strong></td>
+                            <td>{row.applications}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="suite-quote" style={{ marginTop: 10 }}>
+                    <strong>Primary Focus:</strong> {vi.primaryMarketFocus}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    08 · Product Roadmap &amp; Future Direction
+                  </span>
+                  <h3>Current Foundation vs Future Opportunities</h3>
+                  <div className="case-block">
+                    <h4>Current Foundation</h4>
+                    <ul className="clean-list" style={{ marginTop: 6 }}>
+                      {vi.currentFoundation.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="case-block" style={{ marginTop: 10 }}>
+                    <h4>Future Opportunities</h4>
+                    <ul className="clean-list" style={{ marginTop: 6 }}>
+                      {vi.futureOpportunities.map((item, idx) => (
+                        <li key={idx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p style={{ fontSize: '0.8rem', color: 'var(--slate-500)', fontStyle: 'italic', marginTop: 8 }}>
+                    {vi.roadmapNote}
+                  </p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          {/* My Contribution, Business Impact, Pre-Release Priorities & Executive Summary */}
+          <section className="section">
+            <div className="container">
+              <div className="section-head">
+                <div className="section-head-copy">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    09 · My Contribution · {vi.pmRoleHeadline}
+                  </span>
+                  <h2>My Product Leadership Contribution</h2>
+                  <p className="lead">{vi.pmRoleIntro}</p>
+                </div>
+                <RoleBadge role={product.ownershipRole} />
+              </div>
+
+              <div className="grid-3">
+                {vi.pmContributions.map((c, idx) => (
+                  <article key={c.title} className="card">
+                    <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                      0{idx + 1}
+                    </span>
+                    <h3>{c.title}</h3>
+                    <ul className="clean-list">
+                      {c.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+
+              <div className="grid-2" style={{ marginTop: 26, alignItems: 'start' }}>
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    Contribution → Intended Business Impact
+                  </span>
+                  <h3>Business Impact Matrix</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Dimension</th>
+                          <th>Contribution</th>
+                          <th>Intended Business Impact</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.businessImpactMatrix.map((row) => (
+                          <tr key={row.dimension}>
+                            <td><strong>{row.dimension}</strong></td>
+                            <td>{row.contribution}</td>
+                            <td>{row.impact}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="placeholder-inline" style={{ marginTop: 10, fontSize: '0.82rem' }}>
+                    {vi.impactNote}
+                  </div>
+                </article>
+
+                <article className="card">
+                  <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
+                    10 · Commercial Release Readiness (7 Priorities)
+                  </span>
+                  <h3>Key Priorities Before Wider Release</h3>
+                  <div className="suite-table-wrap">
+                    <table className="suite-table">
+                      <thead>
+                        <tr>
+                          <th>Area</th>
+                          <th>Priority</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vi.preReleasePriorities.map((row) => (
+                          <tr key={row.area}>
+                            <td><strong>{row.area}</strong></td>
+                            <td>{row.priority}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+
+              {/* Executive Summary Banner */}
+              <div className="suite-positioning dark-surface" style={{ marginTop: 28 }}>
+                <span className="mono-label" style={{ color: '#93c5fd' }}>
+                  11 · Executive Summary &amp; Strategic Vision
+                </span>
+                <h2 style={{ color: '#fff', marginTop: 8 }}>{vi.strategicVisionHeadline}</h2>
+                <p className="lead lead--dark" style={{ marginTop: 6, fontWeight: 600, color: '#93c5fd' }}>
+                  {vi.strategicVisionSubline}
+                </p>
+                <div className="grid-3" style={{ marginTop: 22 }}>
+                  {vi.executivePrinciples.map((p, idx) => (
+                    <div key={p.title} className="kpi-card">
+                      <div className="mono-label" style={{ color: '#93c5fd', fontSize: '0.7rem' }}>
+                        0{idx + 1} · {p.title}
+                      </div>
+                      <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginTop: 6, lineHeight: 1.55 }}>
+                        {p.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       {/* My Contributions & Business Impact (Editable, Zero Fabrication) */}
-      <section className={`section${suite ? ' section--subtle' : ''}`}>
+      <section className={`section${suite || vi ? ' section--subtle' : ''}`}>
         <div className="container">
-          {!brief && !da && !cr && !mo && !orch && (
+          {!brief && !da && !cr && !mo && !orch && !vi && (
             <div className="grid-2" style={{ alignItems: 'start' }}>
               <article className="card">
                 <div className="card-top-row">
@@ -2063,9 +2548,9 @@ export default function ProductDetailPage({ slug, navigate }) {
           {/* Product Switcher */}
           <div
             style={{
-              marginTop: brief || da || cr || mo || orch ? 0 : 42,
-              paddingTop: brief || da || cr || mo || orch ? 0 : 24,
-              borderTop: brief || da || cr || mo || orch ? 'none' : '1px solid var(--slate-200)',
+              marginTop: brief || da || cr || mo || orch || vi ? 0 : 42,
+              paddingTop: brief || da || cr || mo || orch || vi ? 0 : 24,
+              borderTop: brief || da || cr || mo || orch || vi ? 'none' : '1px solid var(--slate-200)',
               display: 'flex',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
