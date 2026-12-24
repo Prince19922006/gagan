@@ -1959,6 +1959,242 @@ export const PRODUCTS = [
 
 export const PROJECTS = [
   {
+    slug: 'agentic-ai-business-banking-onboarding',
+    title: 'Agentic AI Business Banking Onboarding',
+    domain: 'BFSI',
+    ownershipRole: 'Led',
+    statusBadge: 'Live Deployment · 2 Months',
+    clientContext: 'Banking Sector · Live Web-Based Conversational Onboarding for Sole Traders (2-Month Delivery)',
+    summary:
+      'Live web-based, conversational Agentic AI onboarding journey for sole-trader business bank accounts delivered in 2 months—where AI agents manage conversation and document extraction while deterministic no-code business rules make explainable, auditable decisions.',
+    businessChallenge:
+      'Opening a business bank account was slow, rigid, and manual with repeated document checks and limited traceability—risking customer drop-off, high operations cost, and regulatory auditability gaps.',
+    solution:
+      'Delivered a 7-step intent-led onboarding journey powered by reusable AI agents, identity/financial document extraction, real-time verification across 5 banking services, no-code business rules, exception referrals, PII masking, encryption, and 100% audit-trail coverage.',
+    technologies: [
+      'Agentic AI Orchestration',
+      'Document Data Extraction',
+      'No-Code Business Rules',
+      'Identity & Company Registry APIs',
+      'Tax & Address Verification',
+      'PII Masking & Encryption',
+      'RBAC & Audit Trail',
+    ],
+    responsibilities: [
+      'Delivered live sole-trader onboarding journey end-to-end within a fixed 2-month timeline using parallel workstreams and phased demos',
+      'Architected clean separation where AI agents drive conversation and extraction while deterministic no-code business rules govern decisions',
+      'Established trust controls (zero PII exposure to AI agents, encryption, consent management, 100% audit trail) and reusable agent/UI components',
+    ],
+    outcomes: [
+      'Live deployment delivered in 2 months with reusable AI agents, UI components, business rules catalogue, and operational dashboards',
+      'Success targets: 50% reduction in journey completion time, >90% document extraction accuracy, and <3 second API response time',
+      'Trust & compliance targets: Zero personal data exposure to AI agents and 100% audit trail coverage',
+    ],
+    detailedBlueprint: {
+      overview: [
+        { label: 'Sector', value: 'Banking (Business Account Origination)' },
+        { label: 'Deployment Status', value: 'Live Deployment' },
+        { label: 'Delivery Duration', value: '2 Months' },
+        { label: 'Customer Segment', value: 'Sole Traders (New & Existing Customers)' },
+        { label: 'Operating Principle', value: 'AI agents manage conversation & documents; business rules make decisions' },
+        { label: 'Core Integrations', value: 'Identity Verification · Company Registry · Tax Validation · Address Lookup · Account Creation' },
+      ],
+      journeyLabel: '7-Step Conversational Onboarding Flow',
+      journeyTitle: 'Intent-Led Business Bank Account Origination',
+      journeyStates: [
+        '1. Understand Intent & Recommend Account',
+        '2. Capture Contact & Consent',
+        '3. Verify Identity & Address',
+        '4. Extract Financials & Business Details',
+        '5. Policy, Tax & Regulatory Checks',
+        '6. Refer Exceptions for Review',
+        '7. Review, Agree & Complete',
+      ],
+      problemStatement: [
+        'Opening a business bank account was slow, rigid, and manual, requiring repeated document checks with limited end-to-end traceability.',
+        'Revenue impact: slow, high-friction onboarding increased customer drop-off risk.',
+        'Cost impact: manual document verification consumed significant banking operations capacity.',
+        'Risk impact: regulated account-opening decisions required full explainability and statutory auditability.',
+      ],
+      projectScope: [
+        'In scope: Web-based, conversational onboarding journey for sole traders covering both new and existing bank customers.',
+        'Key features: Intent-led onboarding, identity and financial document data extraction, real-time verification and exception referrals, no-code business rules management, and audit trail with role-based access.',
+        'Deliverables: Live onboarding journey, reusable AI agents and UI components, business rules catalogue, operational dashboards, and documentation.',
+        'Core integrations: Identity verification, company registry, tax number validation, address lookup, and account creation services.',
+      ],
+      solutionApproach: [
+        'Core design principle: AI agents manage the conversation and document extraction; deterministic business rules make every regulated decision.',
+        'Guided 7-step flow: understand intent & recommend account → capture contact & consent → verify identity & address → extract financials & collect business details → run policy, tax & regulatory checks → refer exceptions for human review → customer review, agreement & completion.',
+        'Built-in trust controls: personal data masking (zero PII exposure to AI agents), encryption, explicit consent management, 100% audit trail, and human-in-the-loop oversight on referrals.',
+      ],
+      businessValueStatus:
+        'Live Deployment — Delivered in 2 months with reusable agentic and no-code rule capabilities built for expansion across additional banking journeys.',
+      businessValueHighlights: [
+        { label: 'Journey Completion Time (Target)', value: '50% Reduction · <3s API Response' },
+        { label: 'Extraction Accuracy (Target)', value: 'Above 90%' },
+        { label: 'Privacy & Auditability (Target)', value: 'Zero PII to AI · 100% Audit Coverage' },
+      ],
+      businessValueTables: [
+        {
+          title: 'Success Measures & Targets',
+          columns: ['Success Measure', 'Target'],
+          rows: [
+            ['Journey completion time', '50% reduction'],
+            ['Document extraction accuracy', 'Above 90%'],
+            ['API response time', 'Under 3 seconds'],
+            ['Personal data exposure to AI agents', 'Zero'],
+            ['Audit trail coverage', '100%'],
+          ],
+        },
+      ],
+      businessValueDetails: [
+        'Simpler customer experience through guided, self-service conversational onboarding.',
+        'Reduced manual operations effort across document verification and data capture.',
+        'Consistent, explainable regulated decisions governed by no-code business rules.',
+        'Reusable AI agents, UI components, and rule catalogues ready for other banking products.',
+      ],
+      risksTable: [
+        { risk: 'Integration and test data dependencies', mitigation: 'Early technical alignment and parallel test data' },
+        { risk: 'Conversational tone and brand fit', mitigation: 'Brand guidelines and iterative reviews' },
+        { risk: 'Scope creep', mitigation: 'Clear boundaries and deferral of extra requests' },
+        { risk: 'Growing referral complexity', mitigation: 'Early escalation and prioritisation' },
+        { risk: 'Unvalidated journey assumptions', mitigation: 'Documented and flagged to stakeholders' },
+        { risk: 'Changing business rules', mitigation: 'Iterative review cycles' },
+        { risk: 'External service dependency', mitigation: 'Mock services and fallback handling' },
+        { risk: 'Fixed delivery deadline', mitigation: 'Parallel workstreams and phased demonstrations' },
+      ],
+      risksAndMitigation: [],
+      governanceNote:
+        'Risk Identification & Governance: Risks were proactively surfaced and managed through stakeholder reviews, dependency tracking, and iterative testing.',
+      objective: {
+        headline:
+          'Deliver a live, governed, conversational Agentic AI onboarding experience for business banking that cuts onboarding time while preserving explainable, auditable rule-based decisions.',
+      },
+    },
+  },
+  {
+    slug: 'ai-powered-compliance-file-checking',
+    title: 'AI-Powered Compliance File Checking',
+    domain: 'BFSI',
+    ownershipRole: 'Led',
+    statusBadge: 'Live Deployment · Financial Advisory',
+    clientContext: 'Financial Advisory Sector · Live Automated Compliance Document Extraction, Rule Checking & File Grading',
+    summary:
+      'Live AI-powered compliance review platform for financial advisory teams—automating multi-document data extraction, consistency/suitability/cost/AML rule validation, 3-tier file grading (Suitable, Likely Suitable, Unclear), and structured advisor feedback with full audit traceability.',
+    businessChallenge:
+      'Compliance teams manually cross-checked multiple documents per client—creating slow review backlogs that delayed advice delivery, risked overlooked mismatches or missing disclosures, fragmented audit records, and strained data protection controls.',
+    solution:
+      'Delivered a live 5-step compliance checking workflow combining AI structured extraction, document pre-checks, versioned business rules for consistency/suitability/cost/AML validation (including joint clients and multi-product files), automated 3-tier grading, review reports, and advisor correction loops.',
+    technologies: [
+      'Large Language Models (LLMs)',
+      'AI Document Extraction',
+      'Business Rules Engine',
+      'Suitability & AML Validation',
+      'Cloud Storage & Document Repository',
+      'Single Sign-On (SSO)',
+      'PII Masking & Audit Trail',
+    ],
+    responsibilities: [
+      'Delivered live compliance extraction, validation, and 3-tier file grading platform serving compliance officers, financial advisors, and administrators',
+      'Structured deterministic suitability, cost, consistency, and AML checks with joint-client/multi-product handling and pre-release rule testing',
+      'Embedded source-comparison confidence scoring, PII protection, versioned rules, and phased parallel rollout controls',
+    ],
+    outcomes: [
+      'Live deployment automating multi-document compliance cross-checking, review report generation, and advisor correction notifications',
+      'Consistent 3-tier file grading (Suitable, Likely Suitable, Unclear) backed by complete audit traceability',
+      'Tracked across 5 operational KPIs: extraction accuracy, repeat-run consistency, review efficiency per case, report speed, and user adoption',
+    ],
+    detailedBlueprint: {
+      overview: [
+        { label: 'Sector', value: 'Financial Advisory (Compliance & Risk)' },
+        { label: 'Deployment Status', value: 'Live Deployment' },
+        { label: 'Primary Users', value: 'Compliance Officers · Financial Advisors · Compliance Administrators' },
+        { label: 'Validation Scope', value: 'Consistency · Suitability · Cost · Anti-Money Laundering (AML) · Joint & Multi-Product' },
+        { label: 'Grading Model', value: 'Suitable · Likely Suitable · Unclear' },
+        { label: 'Integrations', value: 'Large Language Models · Cloud Storage · Document Repository · SSO · Email' },
+      ],
+      journeyLabel: '5-Step Automated Compliance Review Flow',
+      journeyTitle: 'End-to-End File Checking, Grading & Advisor Remediation',
+      journeyStates: [
+        '1. Upload & Pre-Checks',
+        '2. AI Structured Extraction',
+        '3. Business Rule Validation',
+        '4. Automated File Grading & Report',
+        '5. Officer Review & Advisor Corrections',
+      ],
+      problemStatement: [
+        'Compliance teams manually cross-checked multiple documents for every client, creating a slow, error-prone process that could not scale with case volume.',
+        'Regulatory risk: manual review risked overlooking cross-document mismatches or missing statutory disclosures.',
+        'Advice delay: growing compliance backlogs held up timely financial advice delivery to clients.',
+        'Accountability & data protection: scattered review records weakened audit trails while sensitive client data required strict safeguarding.',
+      ],
+      projectScope: [
+        'Target users: Compliance officers, financial advisors, and compliance administrators.',
+        'Key features: AI data extraction from client documents, document pre-checks, consistency/suitability/cost/AML checks, automated file grading and audit trail, joint-client and multi-product handling, business rule management with pre-release testing, and personal data protection.',
+        'Deliverables: AI extraction and rule validation engines, compliance dashboard, structured review report, automated advisor notifications, and testing framework.',
+        'Integrations: Large language models, cloud storage, document repository, single sign-on (SSO), and email notifications.',
+      ],
+      solutionApproach: [
+        'Step 1 — Upload & Pre-Checks: Ingest client document bundles and run automated completeness and format pre-checks.',
+        'Step 2 — AI Structured Extraction: LLMs read varied client documents and convert key disclosures and figures into structured data.',
+        'Step 3 — Business Rule Validation: Deterministic business rules verify cross-document consistency, suitability, costs, and AML requirements—independently per client and product for joint files.',
+        'Step 4 — File Grading & Reporting: Automatically grade each file (Suitable, Likely Suitable, or Unclear) and generate an auditable review report.',
+        'Step 5 — Officer Review & Advisor Corrections: Compliance officers review flagged findings and route clear correction requests to financial advisors.',
+      ],
+      businessValueStatus:
+        'Live Deployment — Scaling consistent, auditable compliance file reviews across financial advisory teams with structured feedback loops.',
+      businessValueHighlights: [
+        { label: '3-Tier Automated Grading', value: 'Suitable · Likely Suitable · Unclear' },
+        { label: 'Case Complexity Handled', value: 'Joint Clients & Multi-Product Files' },
+        { label: 'Governance & Scale', value: 'Versioned Rules · Pre-Release Testing · Full Audit Trail' },
+      ],
+      businessValueTables: [
+        {
+          title: 'Automated File Grading Conditions',
+          columns: ['Grade', 'Condition'],
+          rows: [
+            ['Suitable', 'All checks pass'],
+            ['Likely Suitable', 'Only low-importance issues'],
+            ['Unclear', 'Any high-importance issue'],
+          ],
+        },
+        {
+          title: 'Success Measures & Operational Tracking',
+          columns: ['Success Measure', 'What It Tracks'],
+          rows: [
+            ['Accuracy', 'Extracted values matching source documents'],
+            ['Consistency', 'Same results across repeated runs'],
+            ['Efficiency', 'Review time per case'],
+            ['Speed', 'Report generation time'],
+            ['Adoption', 'User satisfaction'],
+          ],
+        },
+      ],
+      businessValueDetails: [
+        'Reduced manual effort in data entry and cross-document compliance checking.',
+        'Faster, clearer, evidence-backed feedback returned to financial advisors.',
+        'Consistent review quality and stronger regulatory compliance traceability as case volumes scale.',
+      ],
+      risksTable: [
+        { risk: 'AI extraction errors', mitigation: 'Source comparison and confidence scores' },
+        { risk: 'Varying document layouts', mitigation: 'Format-specific instructions and testing' },
+        { risk: 'Personal data exposure', mitigation: 'Masking, encryption and access controls' },
+        { risk: 'Changing rules', mitigation: 'Version history and testing before release' },
+        { risk: 'Joint client complexity', mitigation: 'Separate validation per client and product' },
+        { risk: 'Software defects', mitigation: 'Prioritised fixes and quality checks' },
+        { risk: 'Platform transition', mitigation: 'Phased rollout and parallel running' },
+        { risk: 'Processing failures', mitigation: 'Retries and duplicate prevention' },
+      ],
+      risksAndMitigation: [],
+      governanceNote:
+        'Quality & Risk Assurance: Risks are continuously identified and controlled through source comparison, repeat-run consistency testing, user acceptance testing, and production monitoring.',
+      objective: {
+        headline:
+          'Automate multi-document compliance file checking for financial advisory teams—combining AI extraction, deterministic rule validation, 3-tier grading, and audit-ready reporting to accelerate advice delivery without sacrificing regulatory rigor.',
+      },
+    },
+  },
+  {
     slug: 'panasonic-apin-sap-ecc-migration-plsind',
     title: 'Panasonic: APIN SAP ECC 6.0 Migration to PLSIND',
     domain: 'SAP Transformation',
@@ -3018,6 +3254,86 @@ export const PROJECTS = [
 ];
 
 export const CASE_STUDIES = [
+  {
+    slug: 'live-agentic-ai-business-banking-onboarding',
+    pillLabel: 'Banking Onboarding (Live)',
+    statusBadge: 'Live Deployment · 2 Months',
+    title: 'Agentic AI Business Banking Onboarding: Conversational Sole-Trader Origination',
+    tag: 'Banking · Live Deployment',
+    relatedProduct: 'OrchestrationAI',
+    linkedProjectSlug: 'agentic-ai-business-banking-onboarding',
+    ownershipRole: 'Led',
+    readingTime: '4 min read',
+    problem:
+      'Opening a business bank account was slow, rigid, and manual—relying on repeated document checks with poor traceability. Slow onboarding risked customer drop-off (revenue), manual checks consumed operations capacity (cost), and regulated decisions lacked explainable, auditable lineage (risk).',
+    strategy:
+      'Separated conversational engagement from regulated decisioning: AI agents manage intent capture, guided Q&A, and document extraction, while business-owned no-code rules make every eligibility, policy, tax, and referral decision—delivered within a fixed 2-month window using reusable agents and UI components.',
+    solution:
+      'Delivered a live 7-step web-based conversational onboarding journey for new and existing sole traders: intent recognition & account recommendation → contact & consent capture → identity & address verification → financial extraction & business details → policy/tax/regulatory checks → exception referrals → review & completion, integrated with identity, company registry, tax validation, address lookup, and account creation services.',
+    tradeoffs: [
+      'Enforced zero personal data exposure to AI agents through PII masking, encryption, and consent controls—prioritising regulatory trust over passing raw customer identifiers to LLMs.',
+      'Locked scope firmly to sole-trader web onboarding and deferred extra feature requests to protect the fixed 2-month live deadline.',
+      'Used mock external services, parallel test data, and iterative rule review cycles to de-risk external banking API dependencies.',
+    ],
+    execution:
+      'Executed across parallel engineering, integration, and business-rule workstreams with phased stakeholder demonstrations, brand-tone guidelines, early referral escalation, and full audit-trail instrumentation—delivering a live journey plus reusable AI agents, UI components, a business rules catalogue, and dashboards.',
+    outcomes: [
+      'Live deployment delivered in 2 months with reusable agentic and no-code rule foundations for additional banking products.',
+      'Target: 50% reduction in journey completion time with API response time under 3 seconds.',
+      'Target: Above 90% document extraction accuracy, zero personal data exposure to AI agents, and 100% audit trail coverage.',
+    ],
+    metricsTable: {
+      title: 'Success Measures & Targets',
+      columns: ['Success Measure', 'Target'],
+      rows: [
+        ['Journey completion time', '50% reduction'],
+        ['Document extraction accuracy', 'Above 90%'],
+        ['API response time', 'Under 3 seconds'],
+        ['Personal data exposure to AI agents', 'Zero'],
+        ['Audit trail coverage', '100%'],
+      ],
+    },
+  },
+  {
+    slug: 'live-ai-powered-compliance-file-checking',
+    pillLabel: 'Compliance File Checking (Live)',
+    statusBadge: 'Live Deployment · Financial Advisory',
+    title: 'AI-Powered Compliance File Checking: Automated Extraction, Validation & 3-Tier Grading',
+    tag: 'Financial Advisory · Live Deployment',
+    relatedProduct: 'OrchestrationAI',
+    linkedProjectSlug: 'ai-powered-compliance-file-checking',
+    ownershipRole: 'Led',
+    readingTime: '4 min read',
+    problem:
+      'Compliance teams manually cross-checked multiple documents for every financial advisory client—creating slow backlogs that delayed advice delivery, heightened regulatory risk from overlooked mismatches or missing disclosures, weakened audit trails across scattered records, and strained client data protection.',
+    strategy:
+      'Paired LLM-based structured document extraction with deterministic, version-controlled business rules and a transparent 3-tier grading model (Suitable, Likely Suitable, Unclear), keeping compliance officers in final review control while automating repetitive cross-checking and advisor feedback.',
+    solution:
+      'Launched a live 5-step compliance checking platform for compliance officers, financial advisors, and administrators: upload & document pre-checks → AI structured extraction → consistency, suitability, cost, and AML rule validation (supporting joint clients and multi-product files) → automated 3-tier grading & review report → officer review and advisor correction notifications, integrated with LLMs, cloud storage, document repository, SSO, and email.',
+    tradeoffs: [
+      'Validated joint-client and multi-product files separately per client and product rather than flattening documents into one prompt—preventing cross-entity attribution errors.',
+      'Required version history and pre-release rule testing before publishing regulatory rule updates, trading instant ad-hoc edits for repeatable compliance consistency.',
+      'Adopted phased rollout with parallel running, source comparison, and confidence scores so compliance teams verified extraction fidelity before full transition.',
+    ],
+    execution:
+      'Delivered extraction and validation engines, compliance dashboard, review reports, advisor notifications, and a repeat-run testing framework—mitigating extraction variance, layout diversity, PII exposure, and processing failures through format-specific instructions, masking/encryption, retries, and duplicate prevention.',
+    outcomes: [
+      'Live deployment reducing manual data entry and multi-document compliance cross-checking while delivering faster, clearer feedback to advisors.',
+      'Standardised 3-tier file grading (Suitable, Likely Suitable, Unclear) with complete audit traceability across growing advisory case volumes.',
+      'Operational performance governed across 5 core KPIs: extraction accuracy, repeat-run consistency, review efficiency per case, report generation speed, and user adoption.',
+    ],
+    metricsTable: {
+      title: 'Automated File Grading & Success Measures',
+      columns: ['Grade / Measure', 'Condition / What It Tracks'],
+      rows: [
+        ['Grade: Suitable', 'All checks pass'],
+        ['Grade: Likely Suitable', 'Only low-importance issues'],
+        ['Grade: Unclear', 'Any high-importance issue'],
+        ['Accuracy & Consistency', 'Extracted values matching source docs & identical results across repeated runs'],
+        ['Efficiency, Speed & Adoption', 'Review time per case, report generation time & user satisfaction'],
+      ],
+    },
+  },
   {
     slug: 'scaling-enterprise-agentic-ai',
     title: 'From Isolated GenAI Pilots to a Governed Enterprise Agentic Platform',

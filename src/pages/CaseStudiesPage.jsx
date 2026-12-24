@@ -41,7 +41,7 @@ export default function CaseStudiesPage({ initialSlug, navigate }) {
                 className={`filter-pill${activeStudy.slug === cs.slug ? ' active' : ''}`}
                 onClick={() => setSelectedSlug(cs.slug)}
               >
-                0{idx + 1}. {cs.relatedProduct} — {cs.tag.split('·')[0].trim()}
+                0{idx + 1}. {cs.pillLabel || `${cs.relatedProduct} — ${cs.tag.split('·')[0].trim()}`}
               </button>
             ))}
           </div>
@@ -52,20 +52,34 @@ export default function CaseStudiesPage({ initialSlug, navigate }) {
               <span className="mono-label" style={{ color: 'var(--blue-600)' }}>
                 {activeStudy.tag} · {activeStudy.readingTime}
               </span>
-              <RoleBadge role={activeStudy.ownershipRole} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                {activeStudy.statusBadge && <span className="status-pill">{activeStudy.statusBadge}</span>}
+                <RoleBadge role={activeStudy.ownershipRole} />
+              </div>
             </div>
 
             <h2 style={{ marginTop: 4 }}>{activeStudy.title}</h2>
 
-            {linkedProduct && (
-              <div>
-                <button
-                  type="button"
-                  className="btn btn--outline btn--sm"
-                  onClick={() => navigate('product-detail', linkedProduct.slug)}
-                >
-                  Inspect Related Product: {linkedProduct.name} →
-                </button>
+            {(linkedProduct || activeStudy.linkedProjectSlug) && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {activeStudy.linkedProjectSlug && (
+                  <button
+                    type="button"
+                    className="btn btn--navy btn--sm"
+                    onClick={() => navigate('project-detail', activeStudy.linkedProjectSlug)}
+                  >
+                    Open Full Project Blueprint →
+                  </button>
+                )}
+                {linkedProduct && (
+                  <button
+                    type="button"
+                    className="btn btn--outline btn--sm"
+                    onClick={() => navigate('product-detail', linkedProduct.slug)}
+                  >
+                    Inspect Related Product: {linkedProduct.name} →
+                  </button>
+                )}
               </div>
             )}
 
@@ -100,16 +114,55 @@ export default function CaseStudiesPage({ initialSlug, navigate }) {
               </div>
 
               <div className="case-block">
-                <h4>06 · Outcomes (Editable)</h4>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {activeStudy.outcomes.map((o, i) => (
-                    <div key={i} className="placeholder-inline" style={{ padding: '8px 10px' }}>
-                      {o}
-                    </div>
-                  ))}
-                </div>
+                <h4>
+                  {activeStudy.outcomes.some((o) => o.startsWith('[Editable'))
+                    ? '06 · Outcomes (Editable)'
+                    : '06 · Deployment Outcomes & Measures'}
+                </h4>
+                {activeStudy.outcomes.some((o) => o.startsWith('[Editable')) ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    {activeStudy.outcomes.map((o, i) => (
+                      <div key={i} className="placeholder-inline" style={{ padding: '8px 10px' }}>
+                        {o}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ul className="clean-list">
+                    {activeStudy.outcomes.map((o, i) => (
+                      <li key={i}>{o}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
+
+            {activeStudy.metricsTable && (
+              <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--slate-200)' }}>
+                <div className="mono-label" style={{ color: 'var(--blue-600)', marginBottom: 10 }}>
+                  {activeStudy.metricsTable.title}
+                </div>
+                <div className="suite-table-wrap">
+                  <table className="suite-table">
+                    <thead>
+                      <tr>
+                        {activeStudy.metricsTable.columns.map((col) => (
+                          <th key={col}>{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {activeStudy.metricsTable.rows.map((row, idx) => (
+                        <tr key={idx}>
+                          <td><strong>{row[0]}</strong></td>
+                          <td className="mono-cell" style={{ whiteSpace: 'normal' }}>{row[1]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
           </article>
         </div>
       </section>
