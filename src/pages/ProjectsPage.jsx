@@ -46,7 +46,7 @@ export default function ProjectsPage({ navigate }) {
                   className={`filter-pill${domain === d ? ' active' : ''}`}
                   onClick={() => setDomain(d)}
                 >
-                  {d}
+                  {d === 'All' ? `All (${PROJECTS.length})` : d}
                 </button>
               ))}
             </div>

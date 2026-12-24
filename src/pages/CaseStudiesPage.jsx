@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CASE_STUDIES, PRODUCTS } from '../data/portfolioData';
 import RoleBadge from '../components/RoleBadge';
 
@@ -6,6 +6,12 @@ export default function CaseStudiesPage({ initialSlug, navigate }) {
   const [selectedSlug, setSelectedSlug] = useState(
     initialSlug || CASE_STUDIES[0].slug
   );
+
+  useEffect(() => {
+    if (initialSlug) {
+      setSelectedSlug(initialSlug);
+    }
+  }, [initialSlug]);
 
   const activeStudy =
     CASE_STUDIES.find((c) => c.slug === selectedSlug) || CASE_STUDIES[0];
