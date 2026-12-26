@@ -2665,55 +2665,62 @@ export const PROJECTS = [
         { label: 'Outcome Framing', value: 'Reported & Brochure Target KPIs' },
       ],
       problemStatement: [
-        'Legacy systems required modernisation through AI-powered digital foundations.',
-        'Business data needed to be transformed into strategic insights across domestic and global operations.',
-        'CRM and ERP systems lacked integration, creating operational inefficiencies across lead-to-order workflows.',
-        'Order processing took 28 days, slowing down the sales cycle.',
-        'Limited cross-selling visibility prevented commercial teams from capturing incremental revenue opportunities.',
+        'Legacy System Limitations: Existing legacy systems required modernisation through AI-enabled digital foundations to improve operational efficiency and business agility.',
+        'Data Utilisation Challenges: The organisation needed to transform enterprise data into actionable business insights to support domestic and global operations.',
+        'CRM–ERP Integration Gaps: Lack of integration between CRM and ERP systems limited end-to-end visibility across sales and order management.',
+        'Slow Order Processing: Order creation took approximately 28 days, resulting in delays and operational inefficiencies.',
+        'Limited Cross-Selling Visibility: Lack of consolidated customer and sales insights restricted identification of cross-selling opportunities.',
       ],
       projectScope: [
-        'AI-Assisted Assessment: Identify high-value automation opportunities across end-to-end CRM processes.',
-        'Salesforce Roadmap: Develop a business-aligned CRM transformation roadmap.',
-        'Workflow Automation: Implement intelligent automation for lead management and customer engagement.',
-        'Data Migration: Execute AI-validated data migration to preserve data integrity and historical business context.',
-        'ERP Integration & Analytics: Integrate Salesforce with ERP and deliver custom reports powered by predictive analytics.',
+        'AI-Assisted Assessment: Identification of automation opportunities across existing CRM processes.',
+        'Salesforce Transformation Roadmap: Development of a business-aligned roadmap for Salesforce modernisation.',
+        'Intelligent Workflow Automation: Automation of lead management, customer engagement and sales workflows.',
+        'AI-Validated Data Migration: Migration of enterprise data with AI-driven validation to maintain data integrity and contextual accuracy.',
+        'ERP Integration and Reporting: Integration of Salesforce with ERP systems, supported by custom reports and predictive analytics.',
       ],
       solutionApproach: [
-        'CRM–ERP Integration: Connect Salesforce directly with ERP to streamline lead-to-order execution and unlock cross-selling visibility.',
-        'AI-Powered Lead Management: Automate lead qualification, routing, and customer engagement workflows.',
-        'Dynamic Opportunity Scoring: Replace static sales pipelines with AI-driven opportunity scoring.',
-        'Intelligent Order Validation: Use Claude Sonnet 5.5 for automated order validation and cross-selling insights.',
-        'Predictive Analytics: Enable data-driven commercial reporting and sales forecasting.',
+        'Salesforce–ERP Integration: Connected Salesforce with the ERP system to streamline the lead-to-order process and improve cross-selling visibility.',
+        'AI-Driven Opportunity Scoring: Replaced static sales pipelines with dynamic, AI-powered opportunity scoring to improve lead prioritisation.',
+        'Intelligent Order Processing: Leveraged AI capabilities to accelerate order validation and creation.',
+        'Predictive Cross-Sell Intelligence: Enabled better identification of cross-selling opportunities through integrated customer and business data.',
+        'Claude-Powered Intelligence: Leveraged Claude Sonnet 5.5 for order validation and cross-selling insights.',
       ],
       businessValueStatus:
-        'Note: The two conversion metrics represent different reported measures and are tracked separately. Brochure figures represent targets rather than independently verified delivered results.',
+        'Transformation Outcomes (Case Study) & AI-Powered CRM Outcomes (Solution Brochure) tracked separately for clarity.',
       businessValueHighlights: [
-        { label: 'Order Processing Time', value: '28 → 2 Days (~93% Reduction)' },
-        { label: 'Forecast Accuracy & Inventory', value: '↑ 35% Accuracy · ↓ 20% Carrying Cost' },
-        { label: 'Commercial Impact', value: '↑ 25% Lead Conv · ₹4–6 Cr Incremental Revenue' },
+        { label: 'Order Processing Efficiency', value: '28 Days → 2 Days (~93% Faster)' },
+        { label: 'Case Study Transformation', value: '↑ 25% Lead Conv · ↑ 35% Forecast · ↓ 20% Carrying Cost' },
+        { label: 'Solution Brochure Impact', value: '₹4–6 Cr Incremental Annual Revenue · ↑ 10–15% Lead-to-Order' },
       ],
       businessValueTables: [
         {
-          title: 'Reported & Targeted Business KPIs',
-          columns: ['Business KPI', 'Improvement'],
+          title: 'A. Transformation Outcomes — Case Study',
+          columns: ['Business Outcome', 'Impact'],
           rows: [
-            ['Lead Conversion', '↑ 25%'],
-            ['Inventory Carrying Costs', '↓ 20%'],
-            ['Forecast Accuracy', '↑ 35%'],
-            ['Order Processing Time', '28 → 2 days (~93% reduction)'],
+            ['Lead Conversion', '25% increase'],
+            ['Inventory Carrying Costs', '20% reduction'],
+            ['Forecast Accuracy', '35% improvement'],
+          ],
+        },
+        {
+          title: 'B. AI-Powered CRM Outcomes — Solution Brochure',
+          columns: ['Business Outcome', 'Impact'],
+          rows: [
+            ['Order Creation Time', 'Reduced from 28 days to 2 days'],
+            ['Order Processing Efficiency', 'Approximately 93% faster'],
             ['Incremental Annual Revenue', '₹4–6 Cr'],
-            ['Lead-to-Order Conversion', '↑ 10–15%'],
+            ['Lead-to-Order Conversion', '10–15% improvement'],
           ],
         },
       ],
       businessValueDetails: [],
       risksTable: [
-        { risk: 'Legacy system limitations', mitigation: 'Integrate Salesforce with existing ERP systems.' },
-        { risk: 'Poor data quality during migration', mitigation: 'Use AI-validated data migration to preserve data integrity and context.' },
-        { risk: 'Underutilised business data', mitigation: 'Implement predictive analytics and intelligent reporting.' },
-        { risk: 'Missed cross-selling opportunities', mitigation: 'Enable integrated customer visibility and AI-driven cross-sell insights.' },
-        { risk: 'Integration failures and data synchronisation issues', mitigation: 'Establish integration testing, reconciliation and monitoring.' },
-        { risk: 'AI scoring inaccuracies', mitigation: 'Validate scoring models against actual sales outcomes.' },
+        { risk: 'Legacy system limitations', mitigation: 'AI-enabled Salesforce modernisation and ERP integration' },
+        { risk: 'Underutilisation of enterprise data', mitigation: 'AI-powered analytics and predictive insights' },
+        { risk: 'CRM–ERP integration gaps', mitigation: 'Integrated Salesforce and ERP ecosystem' },
+        { risk: 'Data integrity during migration', mitigation: 'AI-validated data migration to preserve data quality and context' },
+        { risk: 'Limited cross-selling visibility', mitigation: 'AI-driven opportunity scoring and cross-sell intelligence' },
+        { risk: 'Inefficient order processing', mitigation: 'Intelligent order validation and automated workflows' },
       ],
       risksAndMitigation: [],
       objective: {
@@ -3154,6 +3161,290 @@ export const PROJECTS = [
           'Modernise Panasonic’s legacy Dynamics AX 2012 applications supporting Consumer Finance and PBMS by re-engineering critical business processes, improving system performance, strengthening security, enabling enterprise integrations and reducing operational complexity.',
         strategicGoal:
           'Deliver a faster, scalable, secure and maintainable enterprise platform while ensuring business continuity and minimising disruption to Panasonic users, dealers and partners.',
+      },
+    },
+  },
+  {
+    slug: 'dr-reddys-laboratories-sap-carve-out-assessment',
+    title: 'Dr. Reddy’s Laboratories: SAP Carve-Out Assessment',
+    domain: 'SAP Transformation',
+    ownershipRole: 'Led',
+    statusBadge: 'CIO Validated · 90% Lower Risk',
+    clientContext: 'Dr. Reddy’s Laboratories · Global Pharmaceutical Enterprise SAP Carve-Out & Landscape Assessment',
+    summary:
+      'AI-powered SAP landscape diagnostic and carve-out blueprint enabling Dr. Reddy’s Laboratories to separate a geographical SAP instance without disrupting global operations—delivering 90% reduction in business disruption risk, 100% cost certainty, and seamless global SAP continuity.',
+    businessChallenge:
+      'Carving out a separate geographical SAP instance carried high risk across complex application, integration, and data dependencies—compounded by limited visibility into licensing, implementation costs, and resource effort.',
+    solution:
+      'Applied AI-powered dependency analysis across applications, integrations, and data flows to establish a structured carve-out strategy, full cost/licensing/effort model, and step-by-step implementation blueprint preserving seamless global SAP continuity.',
+    technologies: [
+      'SAP Landscape Diagnostics',
+      'AI-Powered Dependency Mapping',
+      'SAP Carve-Out Architecture',
+      'Licensing & Cost Modeling',
+      'Global Integration Continuity',
+      'BCP & Risk Planning',
+    ],
+    responsibilities: [
+      'Led comprehensive SAP landscape diagnostic covering applications, integrations, and cross-system data flows',
+      'Structured cost, licensing, and resource effort estimation providing 100% cost certainty for executive and BCP planning',
+      'Delivered step-by-step geographical carve-out implementation blueprint preserving seamless global SAP integration',
+    ],
+    outcomes: [
+      '90% reduction in business disruption risk through AI-powered dependency mapping',
+      '100% cost certainty across licensing requirements, implementation costs, and resource effort',
+      'Seamless integration continuity with the global SAP environment, validated by a testimonial from the CIO of Dr. Reddy’s Laboratories',
+    ],
+    detailedBlueprint: {
+      overview: [
+        { label: 'Customer', value: 'Dr. Reddy’s Laboratories (Global Pharmaceuticals)' },
+        { label: 'Engagement Type', value: 'AI-Powered SAP Carve-Out Assessment & Blueprint' },
+        { label: 'Core Objective', value: 'Zero-Disruption Geographical SAP Instance Separation' },
+        { label: 'Key Approach', value: 'AI Dependency Mapping · Cost/Licensing Estimation · Step-by-Step Blueprint' },
+        { label: 'Executive Validation', value: 'Testimonial from the CIO of Dr. Reddy’s Laboratories' },
+        { label: 'Headline Impact', value: '90% Lower Disruption Risk · 100% Cost Certainty' },
+      ],
+      problemStatement: [
+        'SAP Landscape Separation: The customer needed to carve out a separate SAP instance for one geography without disrupting the existing global SAP landscape or the future-state environment.',
+        'Integration Complexity: Deep dependencies across applications, integrations, and data flows made separation complex and high-risk.',
+        'Cost and Effort Visibility: Limited visibility into implementation costs, licensing requirements, and resource effort constrained executive planning and decision-making.',
+      ],
+      projectScope: [
+        'SAP Landscape Assessment: Comprehensive diagnostic of the existing SAP landscape including applications, integrations, and data flows.',
+        'Cost and Effort Estimation: Detailed assessment of SAP licensing requirements, implementation costs, and resource effort.',
+        'Implementation Blueprint: Development of a step-by-step execution roadmap for the geographical SAP carve-out.',
+        'Global Integration Continuity: Architecture and integration approach maintaining seamless continuity with the existing global SAP environment.',
+      ],
+      solutionApproach: [
+        'AI-Powered Dependency Analysis: Leveraged AI-powered analysis to identify and map dependencies across the SAP landscape.',
+        'Carve-Out Strategy: Used dependency insights to define a structured, low-risk approach for separating the geographical SAP instance.',
+        'Implementation Blueprint: Delivered a sequenced, step-by-step plan guiding carve-out execution.',
+        'Integration Continuity: Designed interfaces and coexistence patterns preserving uninterrupted global SAP operations.',
+      ],
+      businessValueStatus:
+        'Customer Validation: Includes an executive testimonial from the CIO of Dr. Reddy’s Laboratories.',
+      businessValueHighlights: [
+        { label: 'Business Disruption Risk', value: '90% Reduction via Dependency Mapping' },
+        { label: 'Financial Planning', value: '100% Cost Certainty' },
+        { label: 'Global Operations', value: 'Seamless Global SAP Continuity' },
+      ],
+      businessValueTables: [
+        {
+          title: 'Business Value & Outcomes',
+          columns: ['Business Outcome', 'Impact'],
+          rows: [
+            ['Reduced Business Disruption Risk', '90% reduction through dependency mapping'],
+            ['Cost Visibility', '100% cost certainty'],
+            ['Global SAP Continuity', 'Seamless integration with the global SAP environment'],
+          ],
+        },
+      ],
+      businessValueDetails: [
+        'Customer Validation: The engagement includes a testimonial from the CIO of Dr. Reddy’s Laboratories.',
+      ],
+      risksTable: [
+        { risk: 'Complex application and integration dependencies', mitigation: 'AI-powered dependency mapping' },
+        { risk: 'Data dependencies across SAP landscapes', mitigation: 'Early identification and visibility of dependencies' },
+        { risk: 'Unclear implementation costs', mitigation: 'Cost assessment and estimation' },
+        { risk: 'Potential business disruption during carve-out', mitigation: 'Structured implementation blueprint and dependency-led planning' },
+        { risk: 'Business continuity planning challenges', mitigation: 'Improved cost visibility to support BCP planning' },
+      ],
+      risksAndMitigation: [],
+      objective: {
+        headline:
+          'De-risk geographical SAP carve-out for Dr. Reddy’s Laboratories through AI-powered dependency analysis, full cost certainty, and a step-by-step blueprint preserving seamless global SAP continuity.',
+      },
+    },
+  },
+  {
+    slug: 'synokem-salesforce-value-recovery',
+    title: 'Synokem: Salesforce Value Recovery (Pharma CDMO)',
+    domain: 'Healthcare',
+    ownershipRole: 'Led',
+    statusBadge: 'CFO Validated · 80% Faster Resolution',
+    clientContext: 'Synokem · Leading Pharmaceutical Contract Development & Manufacturing Organisation (CDMO across 30+ Countries)',
+    summary:
+      'AI-led Salesforce diagnostics and pharmaceutical CDMO value recovery resolving a months-old critical issue within 24 hours without handover—delivering 80% faster issue resolution, 100% pharmaceutical workflow alignment, seamless SAP S/4HANA integration readiness, and a continuous shared services support model.',
+    businessChallenge:
+      'Critical Salesforce issues remained unresolved for months due to gaps in technical depth and specialised pharmaceutical contract-manufacturing domain expertise, eroding user confidence, adoption, and S/4HANA integration readiness.',
+    solution:
+      'Combined deep-dive Salesforce specialist assessment with AI-led diagnostics to resolve a months-old critical blocker in 24 hours, realigned workflows to pharmaceutical CDMO operations, established SAP S/4HANA integration readiness, and instituted a centralised shared services support model.',
+    technologies: [
+      'Salesforce CRM',
+      'AI-Led Diagnostics',
+      'Pharmaceutical CDMO Workflows',
+      'SAP S/4HANA Integration Readiness',
+      'Shared Services Support Model',
+      'Agile Enhancements',
+    ],
+    responsibilities: [
+      'Led deep-dive Salesforce root-cause assessment pairing AI diagnostics with pharmaceutical contract-manufacturing domain expertise',
+      'Resolved long-pending critical production blockers within 24 hours without requiring a formal handover',
+      'Established centralised shared services support and SAP S/4HANA integration readiness aligned 100% with pharma CDMO workflows',
+    ],
+    outcomes: [
+      '80% improvement in issue resolution speed; months-old critical issue resolved within 24 hours without handover',
+      '100% alignment with pharmaceutical contract-manufacturing workflows and seamless SAP S/4HANA integration readiness',
+      'Validated by a testimonial from the CFO of a leading CDMO operating across 30+ countries',
+    ],
+    detailedBlueprint: {
+      overview: [
+        { label: 'Customer', value: 'Synokem (Leading Pharmaceutical CDMO · 30+ Countries)' },
+        { label: 'Industry', value: 'Healthcare & Pharmaceutical Contract Manufacturing' },
+        { label: 'Engagement Type', value: 'Salesforce Value Recovery & Shared Services Transformation' },
+        { label: 'Key Breakthrough', value: 'Months-Old Critical Issue Resolved Within 24 Hours (No Handover)' },
+        { label: 'ERP Alignment', value: 'Seamless SAP S/4HANA Integration Readiness' },
+        { label: 'Executive Validation', value: 'Testimonial from CFO (CDMO Operating Across 30+ Countries)' },
+      ],
+      problemStatement: [
+        'Long-Pending Salesforce Issues: Critical Salesforce issues had remained unresolved for several months, directly disrupting business operations.',
+        'Limited Domain Expertise: Lack of specialised pharmaceutical contract-manufacturing knowledge hindered diagnosing and fixing business-specific workflow failures.',
+        'Technical Expertise Gaps: Limited Salesforce technical depth degraded issue turnaround, user confidence, and overall CRM adoption.',
+      ],
+      projectScope: [
+        'Root-Cause Analysis: Comprehensive diagnosis of long-pending Salesforce issues to pinpoint underlying technical and functional causes.',
+        'Domain-Led Resolution: Implementation of targeted fixes aligned with pharmaceutical contract-manufacturing workflows.',
+        'Shared Services Support Model: Centralised ongoing support model for rapid issue resolution and agile continuous enhancements.',
+        'Integration Readiness: Closing technical and workflow gaps to enable seamless SAP S/4HANA integration.',
+      ],
+      solutionApproach: [
+        'Salesforce Deep-Dive Assessment: Specialist assessment uncovering critical technical and functional failure modes.',
+        'AI-Led Diagnostics: Applied AI-powered diagnostics to pinpoint root cause and resolve a months-old critical issue within 24 hours without requiring a handover.',
+        'Domain-Specific Optimisation: Embedded pharmaceutical CDMO expertise to close workflow gaps and align Salesforce to core business operations.',
+        'Continuous Support: Transitioned to a shared services model delivering sustained velocity and continuous enhancements.',
+      ],
+      businessValueStatus:
+        'Customer Validation: Includes an executive testimonial from the CFO of a leading CDMO operating across 30+ countries.',
+      businessValueHighlights: [
+        { label: 'Issue Resolution Speed', value: '80% Improvement · Critical Fix in 24 Hours' },
+        { label: 'Process Alignment', value: '100% Pharma CDMO Workflow Alignment' },
+        { label: 'ERP Readiness', value: 'Seamless SAP S/4HANA Integration Readiness' },
+      ],
+      businessValueTables: [
+        {
+          title: 'Business Value & Outcomes',
+          columns: ['Business Outcome', 'Impact'],
+          rows: [
+            ['Faster Issue Resolution', '80% improvement in issue resolution speed'],
+            ['SAP Integration Readiness', 'Seamless S/4HANA integration readiness'],
+            ['Business Process Alignment', '100% alignment with pharmaceutical workflows'],
+            ['Critical Issue Resolution', 'A months-old critical issue resolved within 24 hours'],
+          ],
+        },
+      ],
+      businessValueDetails: [
+        'Customer Validation: The engagement includes a testimonial from the CFO of a leading Contract Development and Manufacturing Organisation (CDMO) operating across 30+ countries.',
+      ],
+      risksTable: [
+        { risk: 'Long-pending Salesforce issues', mitigation: 'AI-led diagnostics and expert-led root-cause analysis' },
+        { risk: 'Limited pharmaceutical domain expertise', mitigation: 'Domain-led workflow assessment and resolution' },
+        { risk: 'Technical expertise gaps', mitigation: 'Involvement of specialised Salesforce experts' },
+        { risk: 'Low user confidence and adoption', mitigation: 'Alignment of Salesforce workflows with business requirements' },
+        { risk: 'Recurring issues and support dependency', mitigation: 'Shared services model with continuous support and agile enhancements' },
+      ],
+      risksAndMitigation: [],
+      objective: {
+        headline:
+          'Recover Salesforce business value for a global pharmaceutical CDMO through AI-led diagnostics, domain-aligned workflow fixes, S/4HANA integration readiness, and a sustainable shared services model.',
+      },
+    },
+  },
+  {
+    slug: 'nm-india-nurnbergmesse-360-digital-shift',
+    title: 'NM India (NürnbergMesse): 360° Digital Shift',
+    domain: 'Enterprise AI',
+    ownershipRole: 'Led',
+    statusBadge: '3X GTM · 7 Systems → 1',
+    clientContext: 'NM India (NürnbergMesse) · Enterprise 360° Digital Transformation, AI-Ready Architecture & Consolidation (CoreOps.AI)',
+    summary:
+      'Insight-led 360° digital transformation for NM India (NürnbergMesse) unifying 7 fragmented systems into 1 scalable, secure, AI-ready foundation—delivering 25% higher customer engagement, 3X faster go-to-market speed, and 30% lower operational overhead.',
+    businessChallenge:
+      'Seven disconnected systems created operational silos, inconsistent omnichannel customer experiences, underutilised enterprise data, and scalability/cybersecurity limitations blocking AI readiness.',
+    solution:
+      'Developed and executed an insight-led digital roadmap spanning IT/cloud/cybersecurity advisory, process intelligence, cross-functional intelligent workflow automation, a unified data & BI foundation, and an AI-ready scalable architecture consolidating 7 systems into 1.',
+    technologies: [
+      'Digital & IT Advisory',
+      'AI-Ready Cloud Architecture',
+      'Process Intelligence',
+      'Intelligent Workflow Automation',
+      'Unified Data & BI Foundation',
+      'Cybersecurity Governance',
+      'Omnichannel Experience',
+    ],
+    responsibilities: [
+      'Defined insight-led 360° digital transformation roadmap spanning IT operations, cloud, cybersecurity, process intelligence, and data foundations',
+      'Drove cross-functional workflow integration and enterprise consolidation unifying 7 disconnected systems into 1 platform',
+      'Aligned business intelligence, omnichannel personalisation, and security architecture to enable future enterprise AI adoption',
+    ],
+    outcomes: [
+      '25% increase in customer engagement through data-driven omnichannel personalisation',
+      '3X faster go-to-market speed and 30% reduction in operational overhead',
+      '7 fragmented systems consolidated into 1 scalable, secure, AI-ready digital foundation',
+    ],
+    detailedBlueprint: {
+      overview: [
+        { label: 'Customer', value: 'NM India (NürnbergMesse)' },
+        { label: 'Engagement Type', value: '360° Digital Transformation & AI-Ready Architecture' },
+        { label: 'Delivery Partner', value: 'CoreOps.AI' },
+        { label: 'Scope Pillars', value: 'IT & Cybersecurity Advisory · Process Intelligence · Automation · Data & BI' },
+        { label: 'System Consolidation', value: '7 Fragmented Systems Unified Into 1' },
+        { label: 'Headline Impact', value: '↑ 25% Engagement · 3X Faster GTM · ↓ 30% Overhead' },
+      ],
+      problemStatement: [
+        'Digital Foundation: Required a robust digital foundation supported by AI-driven insights to elevate user experience and operational efficiency.',
+        'Scalability and Flexibility: Existing technology capabilities needed to evolve into a future-ready architecture capable of adapting to changing business requirements.',
+        'Security Requirements: A scalable, security-hardened environment was essential to underpin digital transformation and future AI adoption.',
+        'Data Utilisation: Enterprise data needed to operate as a strategic asset powering personalised, consistent omnichannel customer experiences.',
+        'Fragmented Systems: Seven disconnected systems created operational silos and prevented unified digital delivery.',
+      ],
+      projectScope: [
+        'Digital and IT Advisory: Assessment and advisory across IT operations, infrastructure, cloud, and cybersecurity for AI scalability.',
+        'Process Intelligence: Identification of operational silos and cross-functional process optimisation opportunities.',
+        'Intelligent Automation: Workflow integration across business functions to improve operational coordination and efficiency.',
+        'AI-Ready Architecture: Design and implementation of a scalable, flexible, and secure technology architecture.',
+        'Data Foundation & BI: Unified data capabilities supporting analytics, reporting, and informed decision-making alongside ongoing IT support.',
+      ],
+      solutionApproach: [
+        'Insight-Led Digital Roadmap: CoreOps.AI defined and executed a transformation roadmap aligned tightly with business and technology goals.',
+        'Future-Ready Architecture: Established a scalable, flexible, and secure digital backbone ready for enterprise AI adoption.',
+        'Intelligent Workflow Integration: Connected workflows across business functions to eliminate silos and consolidate 7 systems into 1.',
+        'Data-Driven Capabilities: Strengthened enterprise data foundations and BI to power actionable insights and personalised omnichannel journeys.',
+        'Cybersecurity Advisory: Embedded cybersecurity and data protection controls across the transformation architecture.',
+      ],
+      businessValueStatus:
+        'Reported Transformation Outcomes — Demonstrating measurable gains across customer engagement, go-to-market agility, operational efficiency, and platform consolidation.',
+      businessValueHighlights: [
+        { label: 'Go-to-Market Speed', value: '3X Faster' },
+        { label: 'Customer Engagement & Overhead', value: '↑ 25% Engagement · ↓ 30% Overhead' },
+        { label: 'Technology Consolidation', value: '7 Systems Unified Into 1' },
+      ],
+      businessValueTables: [
+        {
+          title: 'Business Value & Reported Impact',
+          columns: ['Business Outcome', 'Reported Impact'],
+          rows: [
+            ['Customer Engagement', '25% increase'],
+            ['Go-to-Market Speed', '3X faster'],
+            ['Operational Overhead', '30% reduction'],
+            ['System Consolidation', '7 systems unified into 1'],
+          ],
+        },
+      ],
+      businessValueDetails: [
+        'Demonstrated combined improvements in customer engagement, operational efficiency, technology consolidation, and business agility.',
+      ],
+      risksTable: [
+        { risk: 'Fragmented systems and operational silos', mitigation: 'Intelligent workflow integration across business functions' },
+        { risk: 'Limited scalability of existing infrastructure', mitigation: 'Future-ready, scalable and flexible architecture' },
+        { risk: 'Cybersecurity and data protection requirements', mitigation: 'Cybersecurity advisory and security-focused architecture' },
+        { risk: 'Underutilisation of enterprise data', mitigation: 'Data foundation and business intelligence capabilities' },
+        { risk: 'Increasing AI adoption requirements', mitigation: 'AI-ready digital architecture and IT infrastructure advisory' },
+        { risk: 'Inconsistent customer experiences across channels', mitigation: 'Data-driven insights and personalised omnichannel capabilities' },
+      ],
+      risksAndMitigation: [],
+      objective: {
+        headline:
+          'Deliver a 360° digital shift for NM India (NürnbergMesse) unifying 7 disconnected systems into a secure, AI-ready digital foundation that accelerates go-to-market speed, lowers overhead, and elevates omnichannel engagement.',
       },
     },
   },
